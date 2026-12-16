@@ -46,6 +46,11 @@
 #record-confirm p { font-size: 13px; margin-top: 7px; color: var(--sub); }
 #record-confirm div { text-align: right; }
 #confirm-contents { font-weight: 700; }
+@media (min-width: 1001px) and (max-width: 1120px) {
+  #quick-links { gap: 10px; padding-right: 12px; }
+  .masthead .wrap { gap: 15px; }
+  #share { margin-right: -5px; }
+}
 @media (max-width: 1000px) {
   #quick-links { display: none; }
 }

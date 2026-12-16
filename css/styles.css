@@ -237,7 +237,8 @@ dd { text-align: right; font-weight: 600; }
 .body { flex: 1; min-width: 0; }
 .task-head { flex-wrap: wrap; gap: 6px 8px; }
 .task-head strong { font-size: 16px; font-weight: 700; color: var(--text); }
-.detail { display: block; margin-top: 4px; font-size: 13px; color: var(--sub); line-height: 1.6; }
+.detail { display: block; margin-top: 4px; font-size: 13px; color: var(--sub); line-height: 1.6; white-space: pre-line; }
+.detail, .warning { word-break: keep-all; overflow-wrap: anywhere; }
 .badges { display: flex; gap: 6px; flex-wrap: wrap; max-width: 36%; justify-content: flex-end; }
 .badges:empty { display: none; }
 .tag {
@@ -253,7 +254,7 @@ dd { text-align: right; font-weight: 600; }
 .tag.crystal { color: var(--violet); }
 .tag.rank { color: var(--rank); border: 1px solid currentColor; font-family: var(--display); padding: 2px 6px; }
 .warning { width: fit-content; gap: 6px; color: var(--danger); background: #ef44441a; border: 1px solid #f871712b; margin-top: 9px; font-size: 13px; border-radius: 6px; padding: 5px 9px; }
-.warning .ui { width: 15px; height: 15px; }
+.warning .ui { width: 15px; height: 15px; flex: none; }
 .stamp { display: none; color: var(--accent); border: 1.6px solid currentColor; border-radius: 5px; font-size: 11px; font-weight: 800; letter-spacing: .04em; transform: rotate(-6deg); padding: 2px 5px; }
 .task:has(:checked) { background: var(--done); box-shadow: none; }
 .task :checked ~ .stamp { display: block; }

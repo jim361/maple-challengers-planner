@@ -25,6 +25,19 @@
       ],
       "dailyBaseRoutine": "매일 2소재(1시간 사냥) + 일일 퀘스트 + 몬스터파크 무료 2회 + 일일 보스",
       "mesoAssumption": "0메소 시작 기준 (사냥 조각 전량 판매 가정 / 여유 진행 시 50~100억 권장)"
+    },
+    "referenceSources": [
+      {
+        "creator": "물다이아",
+        "title": "챌섭 초반 육성, 실제 플레이로 하나하나 알려드립니다! 챌린저스 월드 1주차 실전 가이드",
+        "url": "https://www.youtube.com/watch?v=ckz62wKooCo",
+        "role": "무과금 기준으로 1일차 육성 동선과 장비 세팅을 보완했습니다. 2·3일차에는 시드링 선택 순서를 확인하세요.",
+        "label": "초반 실전"
+      }
+    ],
+    "eventNotice": {
+      "title": "챌린저스 월드 시즌 5 · 이벤트 보상과 참여 조건",
+      "url": "https://maplestory.nexon.com/testworld/news/update/211"
     }
   },
   "iconMap": {
@@ -54,7 +67,11 @@
     "exp-coupon": "https://maplebuild.kr/assets/images/exp/expS.png",
     "vip-sauna": "https://assets.meaegi.com/wz/img/84/c0/84c0ae1d2a76ee638d51f453607436de8b2bc7444af14af9c1398ca84e3c2502.png",
     "blueberry-farm": "https://maplebuild.kr/assets/images/exp/blue.png",
-    "epic-dungeon": "https://media.maplestorywiki.net/yetidb/MapIcon_HighMountain.png"
+    "epic-dungeon": "https://media.maplestorywiki.net/yetidb/MapIcon_HighMountain.png",
+    "burning-beyond": "https://assets.meaegi.com/wz/img/e1/0a/e10ab4a21b9e34e955f219d9f2f75e7d9cea1638b256739e5fe3727887d65930.png",
+    "emblem": "https://media.maplestorywiki.net/yetidb/Eqp_Gold_Maple_Leaf_Emblem.png",
+    "secondary-weapon": "https://media.maplestorywiki.net/yetidb/Eqp_Virtues_Medallion.png",
+    "boss-doping": "https://media.maplestorywiki.net/yetidb/Use_VIP_Buff_%28Stats%29.png"
   },
   "iconVariants": {
     "extremeCrystal": "https://maplebuild.kr/assets/images/exp/fc.png",
@@ -116,13 +133,39 @@
               "id": "w1-d1-blink",
               "phase": "초기 세팅",
               "icon": "hyper-blink",
-              "title": "하이퍼 블링크 (30 → 260레벨)",
-              "detail": "캐릭터 생성 후 하이퍼 블링크 진행 (워밍업 VIP 부스터 20개 중 11개 사용 가능)",
+              "title": "하이퍼 블링크로 200레벨 달성",
+              "detail": "직업별 튜토리얼을 마치고 슈피겔만의 모자 속 세상 진행 → 200레벨에서 5차 전직",
               "trigger": "캐릭터 생성 직후",
               "mesoCost": 0,
               "crystals": 0,
-              "targetExp": "260레벨 0.0%",
+              "targetExp": "200레벨",
               "warning": "",
+              "flexible": false
+            },
+            {
+              "id": "w1-d1-lv200-prep",
+              "phase": "초기 세팅",
+              "icon": "item-burning",
+              "title": "200레벨 준비를 마치고 260레벨까지 육성",
+              "detail": "사막에 눈이 내리면 활성화 → 성향 성장의 비약으로 통찰력 올리기 → 아이템 버닝 도전자 무기 수령\n쓸만한 홀심·샤프·어블·컴뱃·윈부를 1레벨씩 열고 화이트 아르크스 1일차 정령의 펜던트(경험치 +30%) 장착\n필요하면 길라잡이 30레벨 칭호와 달팽이 펫 사용",
+              "trigger": "5차 전직 직후",
+              "mesoCost": 0,
+              "crystals": 0,
+              "targetExp": "260레벨 0.0%",
+              "warning": "워밍업 VIP 부스터는 5차 전직과 250레벨에 10개씩 수령하세요. 260까지 최대 11개를 쓰고 6차용 1개와 사냥용 8개를 남기세요.",
+              "flexible": false
+            },
+            {
+              "id": "w1-d1-burning-beyond",
+              "phase": "초기 세팅",
+              "icon": "burning-beyond",
+              "title": "버닝 BEYOND MAX 지정과 챌린저스 이벤트 확인",
+              "detail": "세르니움 길뚫을 마치거나 스킵한 뒤 버닝 BEYOND MAX(버닝 비욘드) 지정\n챌린저스 월드 미션 → 패스·아티팩트·HEXA 버닝·솔 야누스 30레벨·제네시스 패스 참여 상태 확인",
+              "trigger": "260레벨 달성 직후",
+              "mesoCost": 0,
+              "crystals": 0,
+              "targetExp": "",
+              "warning": "260 이후 첫 레벨업 전에 대상 캐릭터를 확인하세요. 한 번 지정하면 취소할 수 없습니다.",
               "flexible": false
             },
             {
@@ -130,7 +173,7 @@
               "phase": "초기 세팅",
               "icon": "hexa",
               "title": "6차 전직 완료",
-              "detail": "전직 완료 시 경험치 26.6% 획득",
+              "detail": "모라스에서 쓴 4배 경쿠가 남아 있을 때 세르니움에서 VIP 부스터 1개로 아케인 스톤 충전 → 전직 완료 시 경험치 26.6% 획득",
               "trigger": "260레벨 달성 직후",
               "mesoCost": 0,
               "crystals": 0,
@@ -169,12 +212,12 @@
               "phase": "초기 세팅",
               "icon": "event-ring",
               "title": "1티어 이벤트 링 2종 수령 및 1번 링 드메작",
-              "detail": "워밍업+하버 210 선택권 2장(1티어 링 4종 중 택2), 워밍업 250 레잠 1장 + 명큐 90개(하버40+워밍업50) → 메획 20% 또는 드롭 20%",
+              "detail": "하이퍼 버닝 210레벨과 워밍업 250레벨의 이벤트 링 3종 선택권으로 서로 다른 반지 2개 수령\n워밍업 레잠 1장과 이벤트 링 전용 골드 큐브 90개(40+50)로 메획 또는 드롭 20% 목표. 무과금 보스 위주라면 주스탯 18% 이상도 가능",
               "trigger": "",
               "mesoCost": 0,
               "crystals": 0,
               "targetExp": "",
-              "warning": "드롭률 20%가 뜨면 굳이 돌리지 말고 우선 유지",
+              "warning": "이미 유니크인 이터널 플레임 링에는 레잠을 쓰지 마세요. 드롭 20%가 뜨면 유지하세요.",
               "flexible": false
             },
             {
@@ -243,11 +286,24 @@
               "flexible": false
             },
             {
+              "id": "w1-d1-sub-specup",
+              "phase": "스펙업",
+              "icon": "event-ring",
+              "title": "선택 내실 · 반지 에디잠, 장신구 추옵, 보스 일정 등록",
+              "detail": "코인샵 에디잠 3장과 브론즈 에디 큐브 50개로 이벤링 2개와 플레임 링 아랫잠 세팅(공/마 +10 또는 주스탯 2%)\n하이퍼 버닝 보스 장신구는 검환불로 60급 이상을 목표로 하고, 모험 탭의 스케줄러를 퀵 메뉴에 등록해 주간 보스 12종 설정",
+              "trigger": "시간이 남을 때",
+              "mesoCost": 0,
+              "crystals": 0,
+              "targetExp": "",
+              "warning": "검환불은 60급 이상이 나오면 멈추고 나머지는 아껴 두세요.",
+              "flexible": true
+            },
+            {
               "id": "w1-d1-potion",
               "phase": "스펙업",
               "icon": "potion",
               "title": "1주차 스페셜 드링크(보약) 스킬 분배",
-              "detail": "특수 보약: 몬파 Lv.4 (+30%) / 일반 보약: 1주차 포인트 분배(영상 06:08 고화질 또는 환산 확인)",
+              "detail": "특수 보약은 몬스터파크 Lv.4(경험치 +30%) 우선\n일반 보약은 물다이아의 보스 데미지 Lv.4 세팅 참고(매주 최대 25포인트, 스킬 최대 Lv.6). 최종 배분은 지명 영상 06:08 또는 환산에서 확인",
               "trigger": "일퀘·몬파 진행 전 필수",
               "mesoCost": 0,
               "crystals": 0,
@@ -256,16 +312,42 @@
               "flexible": false
             },
             {
+              "id": "w1-d1-boss-doping",
+              "phase": "스펙업",
+              "icon": "boss-doping",
+              "title": "보스 도핑 준비 · 콜렉터의 의뢰와 빨간 VIP 버프",
+              "detail": "콜렉터의 의뢰 완료 → 결정석 상점에서 세이람의 비약 구매(여유가 있으면 명예의 영약 추가) → 챌린저스 상점에서 빨간 VIP 버프(능력치) 구매",
+              "trigger": "주간·연습 보스 입장 전",
+              "mesoCost": 0,
+              "crystals": 0,
+              "targetExp": "",
+              "warning": "파란 VIP 버프는 경험치용입니다. 연습 모드에서는 무료 도핑을 먼저 활용하세요.",
+              "flexible": false
+            },
+            {
               "id": "w1-d1-practice-boss",
               "phase": "연습 보스",
               "icon": "boss-practice",
-              "title": "연습 모드: 노멀 스우 · 이지 루시드",
-              "detail": "미션/점수 확인용 연습 모드 격파 (결정석 카운트 X)",
+              "title": "연습 모드 · 노멀 스우와 이지 루시드",
+              "detail": "무료 도핑으로 두 보스를 혼자 격파 → 아이템 버닝 1·2단계와 워밍업 보상 확인. 실전 클리어 횟수와 결정석 소모 없음",
               "trigger": "보약·HEXA 세팅 완료 후",
               "mesoCost": 0,
               "crystals": 0,
               "targetExp": "",
-              "warning": "반드시 연습 모드로 진행 (결정석 낭비 주의)",
+              "warning": "입장 전 ‘전체 페이즈 연습’을 선택하세요. 일부 페이즈만 연습하면 미션이 인정되지 않습니다.",
+              "flexible": false
+            },
+            {
+              "id": "w1-d1-secondary-weapon",
+              "phase": "스펙업",
+              "icon": "secondary-weapon",
+              "title": "이지 루시드 보상으로 보조무기 잠재 설정",
+              "detail": "워밍업 카유잠·카에에잠을 보조무기에 적용 → 윗잠은 메멘토 실버 큐브로 보공 또는 공/마 1~2줄, 아랫잠은 브론즈 에디 큐브로 공/마 6% 목표",
+              "trigger": "연습 모드 이지 루시드 클리어 직후",
+              "mesoCost": 0,
+              "crystals": 0,
+              "targetExp": "",
+              "warning": "윗잠 1줄에서 멈춰도 됩니다. 2줄을 위해 큐브를 무리하게 추가 구매하지 마세요.",
               "flexible": false
             },
             {
@@ -273,13 +355,26 @@
               "phase": "주간 보스",
               "icon": "boss-weekly",
               "title": "카오스 벨룸 격파 (실전 1/12)",
-              "detail": "실전 모드로 격파 및 결정석 판매",
-              "trigger": "",
+              "detail": "극딜 버프 시퀀스 설정 → 시퀀스와 6차 스킬로 실전 1인 격파 → 결정석 판매 및 워밍업 보상 수령",
+              "trigger": "전구 ‘루타비스’ 스토리 완료 후",
               "mesoCost": 0,
               "crystals": 1,
               "targetExp": "",
               "warning": "",
               "flexible": false
+            },
+            {
+              "id": "w1-d1-cvel-emblem",
+              "phase": "스펙업",
+              "icon": "emblem",
+              "title": "카오스 벨룸 보상으로 유니크 엠블렘 세팅",
+              "detail": "워밍업 상자에서 엠블렘 선택 → 메멘토 실버 큐브 약 30개로 공/마 9% 이상 또는 방무 30% + 공/마 6% 목표\n딜이 부족할 때만 카에에잠(3,000주화)으로 아랫잠 공/마 6% 고려",
+              "trigger": "카오스 벨룸 격파 보상 수령 후",
+              "mesoCost": 0,
+              "crystals": 0,
+              "targetExp": "",
+              "warning": "그랜드마스터 목표라면 교역 주화 4,000개로 이벤트 링 레잠부터 구매하세요.",
+              "flexible": true
             },
             {
               "id": "w1-d1-daily-boss",
@@ -408,12 +503,12 @@
               "phase": "등급 마일스톤",
               "icon": "tier-badge",
               "title": "브론즈 등급 달성 & 보상 수령 → HEXA 강화",
-              "detail": "조각 100, 솔 에르다 3, 휘장로이드, 보공 5% 훈장, Lv.3 특수 반지 선택권(컨티뉴어스 링 추천)",
+              "detail": "5,000점 보상으로 조각 100개, 솔 에르다 3개, 휘장로이드, 보공 5% 훈장과 3레벨 특수 스킬 반지 선택권 수령\n보상 반지는 기간제이므로 이후에 쓸 시드링 시세도 미리 확인",
               "trigger": "주간 보스 격파 후",
               "mesoCost": 0,
               "crystals": 0,
               "targetExp": "",
-              "warning": "시드링은 갈수록 비싸지므로 기간제만 믿지 말고 미리 구매 고려",
+              "warning": "3·4레벨은 같은 반지를 받을 수 없습니다. 4레벨 컨티가 목표면 지금 리레를, 4레벨 리레가 목표면 지금 컨티를 고르세요.",
               "flexible": false
             }
           ]
@@ -543,7 +638,7 @@
               "phase": "주간 보스",
               "icon": "boss-weekly",
               "title": "노멀 윌 격파 (실전 8/12) → 실버 등급 달성 & HEXA 강화",
-              "detail": "실버 보상: 조각 100, 솔 에르다 3, Lv.4 특수 반지 선택권(미선택 반지 자동) → 환산 보고 HEXA 강화",
+              "detail": "10,000점 보상으로 조각 100개, 솔 에르다 3개와 4레벨 특수 스킬 반지 선택권 수령 → 환산을 보고 HEXA 강화\n3레벨 리스트레인트 링 보유 시 4레벨 컨티뉴어스 링만, 3레벨 컨티 보유 시 4레벨 리레만 획득 가능",
               "trigger": "아이템 버닝 3단계 해금 후",
               "mesoCost": 0,
               "crystals": 1,

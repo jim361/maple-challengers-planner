@@ -63,17 +63,21 @@ function guide() {
   const src = meta.primarySource;
   const pre = meta.prerequisites;
   const list = $('#guide-dialog dl');
-  pair(list, '필수 패스', pre.requiredPasses.join(', '));
-  pair(list, '권장 패스', pre.recommendedPasses.join(', '));
+  pair(list, '기본 동선', src.creator + ' · ' + meta.targetTier + ' 목표');
+  pair(list, src.creator + ' 공략의 필수 패스', pre.requiredPasses.join(', '));
+  pair(list, src.creator + ' 공략의 권장 패스', pre.recommendedPasses.join(', '));
+  for (const ref of meta.referenceSources ?? []) pair(list, ref.creator + ' · ' + ref.label, ref.role);
   pair(list, '기본 루틴', pre.dailyBaseRoutine);
   pair(list, '메소 기준', pre.mesoAssumption);
   pair(list, '기록 저장', '이 브라우저에 자동 저장됩니다. 목요일 0시 이후에도 지난주 기록을 볼 수 있습니다.');
   const links = [
     [src.scouterUrl, '환산 주스탯', '환산 주스탯'],
-    [src.week1VideoUrl, '1주차 공략', src.week1VideoTitle],
-    [src.settingVideoUrl, '세팅 공략', src.settingVideoTitle]
+    [src.week1VideoUrl, '1주차 공략', src.week1VideoTitle, src.creator],
+    [src.settingVideoUrl, '세팅 공략', src.settingVideoTitle, src.creator],
+    ...(meta.referenceSources ?? []).map(ref => [ref.url, ref.label, ref.title, ref.creator]),
+    [meta.eventNotice?.url, '테스트월드 공지', meta.eventNotice?.title, '넥슨']
   ];
-  for (const [address, label, title] of links) {
+  for (const [address, label, title, author] of links) {
     if (!address) continue;
     const url = new URL(address);
     if (!['https:', 'http:'].includes(url.protocol)) continue;
@@ -83,8 +87,8 @@ function guide() {
     link.href = url.href;
     link.rel = 'noopener noreferrer';
     link.target = '_blank';
-    $('#quick-links').append(link.cloneNode(true));
-    if (address !== src.scouterUrl) link.textContent = src.creator + ' · ' + link.textContent;
+    if (address !== meta.eventNotice?.url) $('#quick-links').append(link.cloneNode(true));
+    if (author) link.textContent = author + ' · ' + link.textContent;
     $('#sources').append(link);
     $('.related').append(link.cloneNode(true));
   }
