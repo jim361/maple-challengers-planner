@@ -1,7 +1,18 @@
 // Timer state stores the elapsed time at the last action, never a tick count.
 export const ROUND_MS = 15 * 60 * 1000;
-export const ROUNDS = 4;
-const TOTAL = ROUNDS * ROUND_MS;
+export const ROUNDS = 2;
+export const RUN_MS = ROUNDS * ROUND_MS;
+export const RUN_MINUTES = RUN_MS / 60000;
+export const DAILY_RUNS = 2;
+
+// Index 0 and 1 use the daily plan. Additional hunts have no planned supplies.
+export function nextRun(run) {
+  return Math.min(DAILY_RUNS, run + 1);
+}
+
+export function runLabel(run) {
+  return run === DAILY_RUNS ? '추가 사냥' : '소재비 ' + (run + 1) + '회차';
+}
 
 export function freshClock() {
   return { elapsed: 0, startedAt: null };
@@ -9,7 +20,7 @@ export function freshClock() {
 
 export function snapshot(clock, now = Date.now()) {
   const delta = clock.startedAt === null ? 0 : Math.max(0, now - clock.startedAt);
-  const elapsed = Math.min(TOTAL, clock.elapsed + delta);
+  const elapsed = Math.min(RUN_MS, clock.elapsed + delta);
   const completed = Math.floor(elapsed / ROUND_MS);
   const finished = completed === ROUNDS;
   const round = Math.min(ROUNDS, completed + 1);
@@ -40,11 +51,31 @@ export function changeClock(clock, action, now = Date.now()) {
   }
 }
 
+// A previous version stored one continuous hour without a run index.
+// Preserve its current half and remaining time when this tab is reloaded.
+export function restoreRun(saved, active, now = Date.now()) {
+  const valid = n => Number.isSafeInteger(n) && n >= 0;
+  if (!valid(saved?.elapsed) || (saved.startedAt !== null && !(active && valid(saved.startedAt)))) return null;
+  const { elapsed, startedAt, run } = saved;
+  if (run !== undefined) {
+    if (!valid(run) || run > DAILY_RUNS || elapsed > RUN_MS) return null;
+    return { run, clock: { elapsed, startedAt } };
+  }
+  if (elapsed > 2 * RUN_MS) return null;
+  const time = elapsed + (startedAt === null ? 0 : Math.max(0, now - startedAt));
+  if (time < RUN_MS) return { run: 0, clock: { elapsed, startedAt } };
+  return { run: 1, clock: {
+    elapsed: Math.min(RUN_MS, time - RUN_MS),
+    startedAt: startedAt === null || time >= 2 * RUN_MS ? null : now
+  } };
+}
+
 // The current guide schedules two items for each boosted rune, VIP first.
 // The separate extreme crystal is a once-per-day reward with no assigned round.
 export function roundPlan({ vipBoosters, frozenCrystals }) {
-  const perRound = Math.max(2, Math.ceil((vipBoosters + frozenCrystals) / ROUNDS));
-  return Array.from({ length: ROUNDS }, () => {
+  const dailyRounds = DAILY_RUNS * ROUNDS;
+  const perRound = Math.max(2, Math.ceil((vipBoosters + frozenCrystals) / dailyRounds));
+  return Array.from({ length: dailyRounds }, () => {
     const vip = Math.min(perRound, vipBoosters);
     const frozen = Math.min(perRound - vip, frozenCrystals);
     vipBoosters -= vip;

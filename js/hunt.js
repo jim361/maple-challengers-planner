@@ -1,18 +1,16 @@
-import { freshClock, changeClock, snapshot, roundPlan, advanceCount, formatClock, ROUND_MS, ROUNDS } from './timer.js';
+import { freshClock, changeClock, snapshot, roundPlan, advanceCount, formatClock, restoreRun, nextRun, runLabel, DAILY_RUNS, RUN_MS, RUN_MINUTES } from './timer.js';
 import { makeView, counters, instruction } from './hunt-view.js';
 import { huntAlerts } from './hunt-alerts.js';
-import { SESSION, huntTotals, load, recordHunt, saveCounts } from './storage.js';
+import { SESSION, saveCounts } from './storage.js';
 
 const keyOf = (week, day) => 'w' + week + '-d' + day;
-const validTime = n => Number.isSafeInteger(n) && n >= 0;
-
-export function setupHunt(weeks, icon, state, onRecord) {
+export function setupHunt(weeks, icon, state) {
   const days = new Map();
   for (const week of weeks) {
     for (const { day, date, huntSummary: hunt } of week.days) {
       const id = keyOf(week.week, day);
       days.set(id, {
-        id, date, hunt, rounds: roundPlan(hunt), clock: freshClock(),
+        id, date, hunt, rounds: roundPlan(hunt), run: 0, clock: freshClock(),
         label: (weeks.length > 1 ? week.week + '주 ' : '') + day + '일차'
       });
     }
@@ -24,7 +22,6 @@ export function setupHunt(weeks, icon, state, onRecord) {
   const main = makeView(document.querySelector('#hunt-tools'), icon, interact);
   let day, target, mini, pip, intervalWindow, interval, timeout;
   let completed = 0;
-  let entry = null;
   let confirm = '', message = '', storageWarning = '';
   let folded = false, sound = alerts.canPlay, notify = false;
   let opening = false;
@@ -36,9 +33,9 @@ export function setupHunt(weeks, icon, state, onRecord) {
     timeout = setTimeout(() => { message = ''; draw(); }, 5200);
   }
 
-  // Only the active clock and unsaved draft belong to this tab.
+  // Timer position and run selection belong to this tab, separate from daily counters.
   function storageFailure() {
-    storageWarning = '사냥 기록을 저장할 수 없어 현재 창에서만 유지됩니다.';
+    storageWarning = '타이머 또는 카운터를 저장할 수 없습니다.';
   }
   function readCounts(d) {
     const saved = state.counters?.[d.id];
@@ -58,10 +55,10 @@ export function setupHunt(weeks, icon, state, onRecord) {
   function saveSession() {
     const clocks = {};
     for (const [id, d] of days) {
-      if (d.clock.elapsed || d.clock.startedAt !== null) clocks[id] = d.clock;
+      if (d.run || d.clock.elapsed || d.clock.startedAt !== null) clocks[id] = { ...d.clock, run: d.run };
     }
     try {
-      sessionStorage.setItem(SESSION, JSON.stringify({ generation: state.generation, active: day.id, clocks, folded, sound, notify, entry }));
+      sessionStorage.setItem(SESSION, JSON.stringify({ generation: state.generation, active: day.id, clocks, folded, sound, notify }));
     } catch { storageFailure(); }
   }
   function restore() {
@@ -71,20 +68,10 @@ export function setupHunt(weeks, icon, state, onRecord) {
     if (!saved || saved.generation !== state.generation) return;
     day = days.get(saved.active);
     for (const [id, d] of days) {
-      const c = saved.clocks?.[id];
-      if (validTime(c?.elapsed) && c.elapsed <= ROUND_MS * ROUNDS &&
-          (c.startedAt === null || (d === day && validTime(c.startedAt)))) d.clock = c;
+      const restored = restoreRun(saved.clocks?.[id], d === day);
+      if (restored) Object.assign(d, restored);
     }
     folded = saved.folded === true;
-    if (day && !snapshot(day.clock).running && ['auto', 'early', 'edit'].includes(saved.entry?.mode)
-        && typeof saved.entry.draft === 'string') {
-      entry = { meso: '', ...saved.entry };
-      if (entry.mode === 'edit' && typeof entry.previous === 'number') {
-        const { mesoMan } = huntTotals(state.huntLogs, day.id).daily;
-        entry.previous = { fragments: entry.previous, mesoMan };
-        entry.meso = String(mesoMan);
-      }
-    }
     notify = saved.notify === true && alerts.canNotify && Notification.permission === 'granted';
     sound = sound && saved.sound !== false;
     if (day && snapshot(day.clock).running && sound) {
@@ -95,12 +82,12 @@ export function setupHunt(weeks, icon, state, onRecord) {
   restore();
 
   function tabTitle(s) {
-    const next = s.running ? formatClock(ROUND_MS * ROUNDS - s.elapsed) + ' · 사냥 중 | ' + title : title;
+    const next = s.running ? formatClock(RUN_MS - s.elapsed) + ' · 사냥 중 | ' + title : title;
     if (document.title !== next) document.title = next;
   }
   function draw(s = snapshot(day.clock)) {
     const data = { day, target, counts: day.counts, clock: s, sound, notify, alerts,
-      pip, canPip, folded, message: message || storageWarning, confirm, entry, totals: huntTotals(state.huntLogs, day.id) };
+      pip, canPip, folded, message: message || storageWarning, confirm };
     main.draw(data);
     mini?.draw(data);
     tabTitle(s);
@@ -123,7 +110,6 @@ export function setupHunt(weeks, icon, state, onRecord) {
       completed = s.completed;
       if (s.finished) {
         day.clock = { elapsed: s.elapsed, startedAt: null };
-        entry = { mode: 'auto', draft: '', meso: '' };
         folded = false;
         schedule(false);
         saveSession();
@@ -131,8 +117,9 @@ export function setupHunt(weeks, icon, state, onRecord) {
       }
       if (advance) {
         if (sound) alerts.chime();
-        const heading = s.finished ? '룬 4회 완료' : s.round + '번째 룬 시간입니다';
-        if (notify && !alerts.notify(heading, day.label + ' · ' + instruction(day, s))) notify = false;
+        const heading = s.finished ? RUN_MINUTES + '분 사냥 완료' : s.round + '번째 룬 시간입니다';
+        const body = day.label + ' · ' + runLabel(day.run) + (s.finished ? '' : ' · ' + instruction(day, s));
+        if (notify && !alerts.notify(heading, body)) notify = false;
       }
       draw(s);
     } else {
@@ -154,14 +141,13 @@ export function setupHunt(weeks, icon, state, onRecord) {
     // On the first render a saved timer may already have finished while reloading.
     // Afterwards, process a boundary before an automatic day change can steal it.
     if (day?.counts) tick();
-    else if (day?.clock.startedAt != null && snapshot(day.clock).finished && !entry) {
+    else if (day?.clock.startedAt != null && snapshot(day.clock).finished) {
       day.clock = changeClock(day.clock, 'pause');
-      entry = { mode: 'auto', draft: '', meso: '' };
       folded = false;
     }
     target = days.get(keyOf(week, number));
     const selected = target || (day?.id.startsWith('w' + week + '-') ? day : days.get(keyOf(week, fallback)));
-    if (!day || (!entry && !snapshot(day.clock).running)) day = selected;
+    if (!day || !snapshot(day.clock).running) day = selected;
     if (!day.counts) readCounts(day);
     confirm = '';
     sync();
@@ -209,49 +195,12 @@ export function setupHunt(weeks, icon, state, onRecord) {
     } finally { opening = false; }
   }
 
-  function saveDrops() {
-    const amounts = {};
-    for (const [field, raw] of [['fragments', entry.draft], ['mesoMan', entry.meso]]) {
-      const value = raw.trim();
-      if (!value) continue;
-      const n = Number(value.replaceAll(',', ''));
-      if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(value) || !Number.isSafeInteger(n)) {
-        report('조각과 메소는 0 이상의 정수로 입력하세요.');
-        return false;
-      }
-      amounts[field] = n;
-    }
-    if (!Object.keys(amounts).length) {
-      report('조각이나 메소 중 하나 이상을 정수로 입력하세요.');
-      return false;
-    }
-    try {
-      const updated = recordHunt(day.id, amounts, entry.mode === 'edit' ? entry.previous : null);
-      if (!updated) {
-        state.huntLogs = load(storageFailure).huntLogs;
-        entry.previous = huntTotals(state.huntLogs, day.id).daily;
-        report('다른 탭에서 기록이 바뀌었습니다. 합계를 확인하고 다시 저장하세요.');
-        return false;
-      }
-      state.huntLogs = updated;
-      onRecord();
-      return true;
-    } catch {
-      report('저장하지 못했습니다. 브라우저 저장 공간과 입력값을 확인하세요.');
-      return false;
-    }
-  }
-
   async function interact(action, key, delta) {
     if (action === 'pip') return togglePip();
     tick();
     const pending = confirm;
     confirm = '';
     message = '';
-    if (entry && !['draft', 'save-drops', 'cancel-drops', 'skip-drops', 'sound', 'notify'].includes(action)) {
-      draw();
-      return;
-    }
     if (action === 'reset' || action === 'clear') {
       confirm = action;
       draw();
@@ -259,25 +208,16 @@ export function setupHunt(weeks, icon, state, onRecord) {
     }
     if (action === 'confirm') action = pending;
     if (action === 'finish') {
-      entry = { mode: 'early', draft: '', meso: '', resume: snapshot(day.clock).running };
-      day.clock = changeClock(day.clock, 'pause');
-    } else if (action === 'fragments') {
-      const previous = huntTotals(state.huntLogs, day.id).daily;
-      entry = { mode: 'edit', previous, draft: String(previous.fragments), meso: String(previous.mesoMan) };
-    } else if (action === 'draft' && entry) {
-      entry.draft = key.fragments;
-      entry.meso = key.mesoMan;
-    } else if (entry && ['save-drops', 'cancel-drops', 'skip-drops'].includes(action)) {
-      if (action === 'save-drops' && !saveDrops()) return;
-      if (entry.mode === 'early') {
-        if (action !== 'cancel-drops') day.clock = freshClock();
-        else if (entry.resume) day.clock = changeClock(day.clock, 'start');
-      }
-      entry = null;
-      if (action === 'save-drops') {
-        const { weekly } = huntTotals(state.huntLogs, day.id);
-        report('저장 완료 · 주간 누적 ' + weekly.fragments.toLocaleString('ko-KR') +
-          '개 · ' + weekly.mesoMan.toLocaleString('ko-KR') + '만 메소');
+      // A late click at the 30-minute boundary must not clear a completed run.
+      if (!snapshot(day.clock).finished) day.clock = freshClock();
+      alerts.dismiss();
+    } else if (action === 'run') {
+      const s = snapshot(day.clock);
+      const run = Number(key);
+      if (!s.running && (!s.elapsed || s.finished) && Number.isInteger(run) && run >= 0 && run <= DAILY_RUNS) {
+        day.run = run;
+        day.clock = freshClock();
+        alerts.dismiss();
       }
     } else if (action === 'switch' && target) {
       day.clock = changeClock(day.clock, 'pause');
@@ -300,6 +240,7 @@ export function setupHunt(weeks, icon, state, onRecord) {
       if (sound) alerts.chime();
     } else if (['toggle', 'reset', 'prev', 'next'].includes(action)) {
       if (action === 'toggle') action = snapshot(day.clock).running ? 'pause' : 'start';
+      if (action === 'start' && snapshot(day.clock).finished) day.run = nextRun(day.run);
       day.clock = changeClock(day.clock, action);
       if (action === 'start' && sound) alerts.enableAudio().then(ok => {
         if (!ok) { sound = false; draw(); }

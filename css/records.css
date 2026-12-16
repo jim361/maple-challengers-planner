@@ -7,24 +7,11 @@
 #share-url { width: 100%; font-size: 13px; background: var(--track); padding: 10px; border-radius: 8px; border: 1px solid var(--edge); cursor: text; }
 #records-dialog { width: min(538px,94vw); max-height: 92vh; }
 #records-dialog h3 { font-size: 15px; line-height: 1.45; }
-.record-nav { display: grid; grid-template-columns: repeat(3,1fr); background: var(--track); border-radius: 10px; padding: 4px; margin: 16px 0 21px; }
+.record-nav { display: grid; grid-template-columns: repeat(2,1fr); background: var(--track); border-radius: 10px; padding: 4px; margin: 16px 0 21px; }
 .record-nav button { color: var(--sub); font-weight: 700; border-radius: 7px; padding: 9px 3px; }
 .record-nav button[aria-pressed="true"] { background: var(--tag); color: var(--accent); box-shadow: var(--light-edge); }
 .record-nav button:hover { color: var(--accent); }
-#earnings-title, .record-help, #earnings-days span, #earnings .unrecorded { color: var(--muted); }
-#records-dialog #earnings-title { font-size: 13px; font-weight: 600; }
-.earned { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-.earned div { border: 1px solid var(--line); background: var(--card); padding: 14px 16px; border-radius: 11px; font-size: 13px; color: var(--sub); }
-.earned strong { font-size: 23px; display: block; margin-top: 4px; color: var(--violet); }
-.earned div:last-child strong { color: var(--amber); }
-#earnings table { border-collapse: collapse; width: 100%; margin-top: 16px; }
-#earnings :is(th,td) { text-align: right; padding: 9px 6px; border-bottom: 1px solid var(--line); font-size: 14px; }
-#earnings th:first-child { text-align: left; }
-#earnings thead th { font-size: 12px; color: var(--muted); font-weight: 500; }
-#earnings-days span { font-size: 12px; font-weight: 400; margin-left: 11px; }
-#earnings-days td { font-weight: 600; }
-.record-help { font-size: 13px; line-height: 1.65; margin-top: 10px; }
-#earnings .record-help { margin-top: 16px; }
+.record-help { color: var(--muted); font-size: 13px; line-height: 1.65; margin-top: 10px; }
 #character label { display: block; margin-top: 15px; font-size: 13px; font-weight: 600; color: var(--sub); }
 #records-dialog input, #records-dialog textarea {
   margin-top: 7px; padding: 11px 12px; border-radius: 8px; color: var(--text); background: var(--track);
@@ -63,9 +50,6 @@
   #records .ui { display: none; }
   #records-dialog { padding: 18px 14px; }
   .record-nav { font-size: 13px; }
-  .earned div { padding: 11px; }
-  .earned strong { font-size: 18px; }
-  #earnings-days span { margin-left: 6px; font-size: 11px; }
 }
 @media (max-width: 374px) {
   .brand img { display: none; }

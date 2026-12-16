@@ -3,6 +3,7 @@ import { createIcon } from './icons.js';
 import { initialize, load, save, KEY } from './storage.js';
 import { setupRecords } from './records.js';
 import { setupHunt } from './hunt.js';
+import { RUN_MINUTES } from './timer.js';
 
 const $ = selector => document.querySelector(selector);
 const fmt = n => n.toLocaleString('ko-KR');
@@ -146,7 +147,7 @@ function metrics() {
 function huntBanner(hunt) {
   const banner = el('div', 'hunt');
   const heading = el('strong');
-  heading.append(symbol('bolt'), '사냥 ' + hunt.durationHours + '시간');
+  heading.append(symbol('bolt'), '사냥 ' + RUN_MINUTES + '분 × ' + (hunt.durationHours * 60 / RUN_MINUTES) + '회');
   banner.append(heading);
   const items = [
     ['vip-booster', 'VIP 부스터', hunt.vipBoosters],
@@ -333,8 +334,8 @@ function filters(open) {
 }
 
 document.title = meta.title;
-const records = setupRecords(weeks, state, () => week);
-const hunt = setupHunt(weeks, icon, state, records.refresh);
+const records = setupRecords(weeks, state);
+const hunt = setupHunt(weeks, icon, state);
 $('#brand').textContent = meta.title;
 $('#season').textContent = meta.season;
 $('#level').textContent = 'Lv.' + meta.targetLevel;
@@ -410,7 +411,6 @@ window.addEventListener('storage', event => {
   } catch { failure(); return; }
   const latest = load(failure);
   state.checked = latest.checked;
-  state.huntLogs = latest.huntLogs;
   state.counters = latest.counters;
   state.memo = latest.memo;
   state.ui.theme = latest.ui.theme;

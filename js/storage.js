@@ -100,6 +100,7 @@ export function saveCounts(id, values) {
   localStorage.setItem(KEY, JSON.stringify(state));
 }
 
+// Only legacy backup validation uses these totals. New hunts never write loot.
 export function huntTotals(logs, id) {
   const prefix = id.split('-')[0] + '-d';
   const daily = { fragments: 0, mesoMan: 0 };
@@ -114,24 +115,6 @@ export function huntTotals(logs, id) {
     }
   }
   return { daily, weekly };
-}
-
-// Commit both amounts together. Omitted fields retain their previous values.
-export function recordHunt(id, amounts, replaceFrom = null) {
-  const latest = read();
-  const logs = latest.huntLogs ?? {};
-  if (!dayId.test(id) || !validLog(amounts) || (id in logs && !validLog(logs[id]))) {
-    throw new Error('사냥 기록 형식 오류');
-  }
-  const { daily } = huntTotals(logs, id);
-  if (replaceFrom && Object.keys(daily).some(k => replaceFrom[k] !== daily[k])) return null;
-  const next = { ...logs[id] };
-  for (const [field, n] of Object.entries(amounts)) next[field] = replaceFrom ? n : daily[field] + n;
-  logs[id] = next;
-  if (!validLog(next) || !validLog(huntTotals(logs, id).weekly)) throw new Error('사냥 합계 범위 오류');
-  latest.huntLogs = logs;
-  localStorage.setItem(KEY, JSON.stringify(latest));
-  return logs;
 }
 
 // Update the latest copy so a stale tab does not erase changes from another tab.

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>메이플 챌린저스 육성 플래너</title>
-  <meta name="description" content="챌린저스 월드 시즌 5의 일차별 체크리스트, 사냥 타이머, 조각·메소 정산을 한곳에서 관리하세요.">
+  <meta name="description" content="챌린저스 월드 시즌 5의 일차별 체크리스트, 30분 사냥 타이머, 캐릭터 메모를 한곳에서 관리하세요.">
   <link rel="canonical" href="https://jim361.github.io/maple-challengers-planner/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="메이플 챌린저스 육성 플래너">
-  <meta property="og:description" content="시즌 5 육성 체크리스트와 사냥 타이머, 조각·메소 정산을 설치 없이 사용하세요.">
+  <meta property="og:description" content="시즌 5 육성 체크리스트와 30분 사냥 타이머, 캐릭터 메모를 설치 없이 사용하세요.">
   <meta property="og:url" content="https://jim361.github.io/maple-challengers-planner/">
   <meta property="og:image" content="https://jim361.github.io/maple-challengers-planner/assets/share.png">
   <meta property="og:image:width" content="1200">
@@ -55,9 +55,9 @@
       <div class="hunt-top">
         <h2><span data-game="rune"></span>사냥 타이머</h2>
         <span data-field="day"></span>
+        <select data-field="run" aria-label="소재비 회차"></select>
         <span data-field="done"></span>
         <span data-field="compact" hidden></span>
-        <button data-act="fragments"><span data-game="hexa-mine"></span><span data-field="loot"></span><span data-field="meso"></span></button>
         <div class="hunt-options">
           <button data-act="sound"><svg class="ui"><use href="#audio"/></svg><span>소리</span></button>
           <button data-act="notify" aria-label="PC 알림"><svg class="ui"><use href="#bell"/></svg><span>PC 알림</span></button>
@@ -68,8 +68,8 @@
       <div class="hunt-body">
         <div class="rune-board">
           <div class="rune-time">
-            <strong data-field="total-time" role="timer" aria-label="사냥 종료까지 남은 시간"></strong>
-            <div class="rune-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <strong data-field="total-time" role="timer" aria-label="소재비 30분 중 남은 시간"></strong>
+            <div class="rune-track" aria-hidden="true"><i></i><i></i></div>
           </div>
           <div class="rune-info">
             <div class="rune-step">
@@ -89,21 +89,6 @@
           <button data-act="clear" title="이 일차의 사용 횟수 초기화" aria-label="사용 횟수 초기화"><svg class="ui"><use href="#again"/></svg></button>
         </div>
       </div>
-      <form class="drop-form" hidden>
-        <div>
-          <h3 data-field="prompt"></h3>
-          <p data-field="totals"></p>
-        </div>
-        <div class="drop-input">
-          <label>조각<input name="fragments" type="text" inputmode="numeric" autocomplete="off" aria-label="솔 에르다 조각 개수" placeholder="0">개</label>
-          <label>메소<input name="mesoMan" type="text" inputmode="numeric" autocomplete="off" aria-label="획득 메소 (만 메소)" placeholder="0">만</label>
-          <button type="submit" data-act="save-drops">기록 저장</button>
-        </div>
-        <div class="drop-options">
-          <button type="button" data-act="skip-drops">기록 없이 종료</button>
-          <button type="button" data-act="cancel-drops">취소</button>
-        </div>
-      </form>
       <div class="hunt-note" data-field="extra" hidden></div>
       <div class="hunt-note" data-field="pinned" hidden>
         <span></span><button data-act="switch"></button>
@@ -213,23 +198,10 @@
         <form method="dialog"><button class="square" aria-label="닫기"><svg class="ui"><use href="#close"/></svg></button></form>
       </div>
       <nav class="record-nav" aria-label="내 기록 메뉴">
-        <button data-tab="earnings" aria-pressed="true">사냥 정산</button>
-        <button data-tab="character" aria-pressed="false">캐릭터 메모</button>
+        <button data-tab="character" aria-pressed="true">캐릭터 메모</button>
         <button data-tab="backup" aria-pressed="false">백업·복원</button>
       </nav>
-      <section id="earnings">
-        <h3 id="earnings-title"></h3>
-        <div class="earned">
-          <div><span>솔 에르다 조각</span><strong id="week-fragments"></strong></div>
-          <div><span>획득 메소</span><strong id="week-meso"></strong></div>
-        </div>
-        <table aria-label="일차별 사냥 정산">
-          <thead><tr><th>일차</th><th>조각</th><th>메소</th></tr></thead>
-          <tbody id="earnings-days"></tbody>
-        </table>
-        <p class="record-help">사냥 타이머 상단의 조각·메소 수량을 누르면 그날의 합계를 수정할 수 있습니다.</p>
-      </section>
-      <section id="character" hidden>
+      <section id="character">
         <div class="row"><h3>내 캐릭터</h3><span id="memo-state" role="status"></span></div>
         <label>직업<input name="job" autocomplete="off" placeholder="예) 아크메이지(불,독)"></label>
         <label>어빌리티 첫 줄 목표<input name="ability" autocomplete="off" placeholder="목표 옵션과 수치를 적어 두세요"></label>
@@ -238,7 +210,7 @@
       </section>
       <section id="backup" hidden>
         <h3>저장 코드 내보내기</h3>
-        <p class="record-help">체크 기록, 사냥 정산, 카운터, 메모와 화면 설정을 옮길 수 있습니다. 진행 중인 타이머와 미저장 입력은 제외됩니다.</p>
+        <p class="record-help">체크 기록, 카운터, 메모와 화면 설정을 옮길 수 있습니다. 타이머와 소재비 회차는 제외됩니다.</p>
         <button class="record-primary" id="copy-code">저장 코드 복사</button>
         <textarea id="export-code" readonly rows="3" aria-label="내보낸 저장 코드" hidden></textarea>
         <p class="record-help">코드에 메모 원문이 포함됩니다. 다른 사람에게 공유하지 마세요.</p>
