@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>메이플 챌린저스 육성 플래너</title>
-  <meta name="description" content="챌린저스 월드 시즌 5의 일차별 체크리스트, 30분 사냥 타이머, 캐릭터 메모를 한곳에서 관리하세요.">
+  <meta name="description" content="챌린저스 월드 시즌 5의 일차별 체크리스트, 사냥 준비물, 캐릭터 메모를 한곳에서 관리하세요.">
   <link rel="canonical" href="https://jim361.github.io/maple-challengers-planner/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="메이플 챌린저스 육성 플래너">
-  <meta property="og:description" content="시즌 5 육성 체크리스트와 30분 사냥 타이머, 캐릭터 메모를 설치 없이 사용하세요.">
+  <meta property="og:description" content="설치 없이 일차별 할 일과 사냥 준비물을 확인하고, 주간 육성 목표를 관리하세요.">
   <meta property="og:url" content="https://jim361.github.io/maple-challengers-planner/">
   <meta property="og:image" content="https://jim361.github.io/maple-challengers-planner/assets/share.png">
   <meta property="og:image:width" content="1200">
@@ -18,7 +18,6 @@
   <link rel="icon" href="./assets/leaf.svg">
   <link rel="preload" as="font" type="font/otf" href="./assets/Maplestory%20OTF%20Bold.otf" crossorigin>
   <link rel="stylesheet" href="./css/styles.css">
-  <link rel="stylesheet" href="./css/hunt.css">
   <link rel="stylesheet" href="./css/records.css">
 </head>
 <body>
@@ -40,65 +39,9 @@
     <symbol id="warn" viewBox="0 0 24 24"><path d="m10 4-8 14q-1 3 2 3h16q3 0 2-3L14 4q-2-3-4 0Z"/><path d="M12 9v4m0 4v.1"/></symbol>
     <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
     <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
-    <symbol id="pip" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
-    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
-    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1.3 7"/></symbol>
-    <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
-    <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5"/></symbol>
-    <symbol id="bell" viewBox="0 0 24 24"><path d="M5 11c0-5 3-7 7-7s7 2 7 7l2 6H3l2-6ZM10 20q2 2 4 0M12 2v2"/></symbol>
     <symbol id="journal" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 8h4m-4 4h4m-4 4h4m4-8h5m-5 4h5m-5 4h3"/></symbol>
     <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4M9 7l3-3a5.65 5.65 0 0 1 8 8l-3 3M15 17l-3 3a5.65 5.65 0 0 1-8-8l3-3"/></symbol>
   </svg>
-  <template id="hunt-template">
-    <section class="hunt-panel" aria-label="사냥 보조">
-      <div class="hunt-top">
-        <h2><span data-game="rune"></span>사냥 타이머</h2>
-        <span data-field="day"></span>
-        <select data-field="run" aria-label="소재비 회차"></select>
-        <span data-field="done"></span>
-        <span data-field="compact" hidden></span>
-        <div class="hunt-options">
-          <button data-act="sound"><svg class="ui"><use href="#audio"/></svg><span>소리</span></button>
-          <button data-act="notify" aria-label="PC 알림"><svg class="ui"><use href="#bell"/></svg><span>PC 알림</span></button>
-          <button data-act="pip"><svg class="ui"><use href="#pip"/></svg><span>미니창 열기</span></button>
-          <button data-act="fold" aria-expanded="true" aria-label="타이머 접기"><svg class="ui"><use href="#down"/></svg></button>
-        </div>
-      </div>
-      <div class="hunt-body">
-        <div class="rune-board">
-          <div class="rune-time">
-            <strong data-field="total-time" role="timer" aria-label="소재비 30분 중 남은 시간"></strong>
-            <div class="rune-track" aria-hidden="true"><i></i><i></i></div>
-          </div>
-          <div class="rune-info">
-            <div class="rune-step">
-              <button data-act="prev" aria-label="이전 룬" title="이전 룬으로 이동"><svg class="ui"><use href="#down"/></svg></button>
-              <b><span data-field="round"></span> <span data-field="time" aria-label="다음 룬까지 남은 시간"></span></b>
-              <button data-act="next" aria-label="다음 룬" title="다음 룬으로 이동"><svg class="ui"><use href="#down"/></svg></button>
-            </div>
-            <div data-field="items" aria-live="polite"></div>
-          </div>
-          <div class="rune-actions">
-            <button data-act="toggle"><svg class="ui"><use href="#play"/></svg><span>사냥 시작</span></button>
-            <button data-act="finish">사냥 종료</button>
-            <button data-act="reset" aria-label="타이머 초기화" title="타이머만 초기화"><svg class="ui"><use href="#again"/></svg></button>
-          </div>
-        </div>
-        <div class="hunt-counts">
-          <button data-act="clear" title="이 일차의 사용 횟수 초기화" aria-label="사용 횟수 초기화"><svg class="ui"><use href="#again"/></svg></button>
-        </div>
-      </div>
-      <div class="hunt-note" data-field="extra" hidden></div>
-      <div class="hunt-note" data-field="pinned" hidden>
-        <span></span><button data-act="switch"></button>
-      </div>
-      <div class="hunt-note" data-field="confirm" hidden>
-        <span></span><button data-act="cancel">취소</button><button data-act="confirm">초기화</button>
-      </div>
-      <p class="hunt-note" data-field="message" role="status" hidden></p>
-    </section>
-  </template>
   <section id="start" class="wrap" role="status">
     <strong>메이플 챌린저스 육성 플래너</strong>
     <p id="message">일정을 불러오고 있습니다.</p>
@@ -160,7 +103,6 @@
           <span class="reset" title="매주 목요일 00시, 한국 시간 기준"><svg class="ui"><use href="#time"/></svg>주간 초기화 <b id="clock"></b></span>
         </div>
         <nav id="days" aria-label="일차 선택"></nav>
-        <div id="hunt-tools"></div>
         <div class="tools row">
           <div class="row list-title"><h2 id="focus"></h2><span id="count"></span></div>
           <div class="actions row">
@@ -210,7 +152,7 @@
       </section>
       <section id="backup" hidden>
         <h3>저장 코드 내보내기</h3>
-        <p class="record-help">체크 기록, 카운터, 메모와 화면 설정을 옮길 수 있습니다. 타이머와 소재비 회차는 제외됩니다.</p>
+        <p class="record-help">완료한 일정과 캐릭터 메모, 화면 설정을 다른 PC로 옮길 수 있습니다.</p>
         <button class="record-primary" id="copy-code">저장 코드 복사</button>
         <textarea id="export-code" readonly rows="3" aria-label="내보낸 저장 코드" hidden></textarea>
         <p class="record-help">코드에 메모 원문이 포함됩니다. 다른 사람에게 공유하지 마세요.</p>

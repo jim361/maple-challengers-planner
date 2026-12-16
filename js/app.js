@@ -2,8 +2,6 @@ import { seasonClock, stats, crystalsFor, CRYSTAL_LIMIT } from './calculations.j
 import { createIcon } from './icons.js';
 import { initialize, load, save, KEY } from './storage.js';
 import { setupRecords } from './records.js';
-import { setupHunt } from './hunt.js';
-import { RUN_MINUTES } from './timer.js';
 
 const $ = selector => document.querySelector(selector);
 const fmt = n => n.toLocaleString('ko-KR');
@@ -54,7 +52,6 @@ let followToday = week.week === today.week ? day === today.day : !findWeek(today
 function theme() {
   const light = state.ui.theme === 'light';
   document.documentElement.dataset.theme = light ? 'light' : 'dark';
-  hunt.theme();
   $('#theme').replaceChildren(symbol(light ? 'moon' : 'sun'));
   $('#theme').title = (light ? '다크' : '라이트') + ' 모드로 전환';
   $('#theme').setAttribute('aria-label', $('#theme').title);
@@ -147,13 +144,12 @@ function metrics() {
 function huntBanner(hunt) {
   const banner = el('div', 'hunt');
   const heading = el('strong');
-  heading.append(symbol('bolt'), '사냥 ' + RUN_MINUTES + '분 × ' + (hunt.durationHours * 60 / RUN_MINUTES) + '회');
+  heading.append(symbol('bolt'), '하루 사냥 ' + hunt.durationHours + '시간');
   banner.append(heading);
   const items = [
     ['vip-booster', 'VIP 부스터', hunt.vipBoosters],
     ['frozen-crystal', '얼어붙은 결정', hunt.frozenCrystals],
     ['frozen-crystal', '혹한의 폭실리언 결정', hunt.extremeCrystal, 'extremeCrystal'],
-    ['dva-skill', 'D.Va', hunt.dvaSkill],
     ['gold-rich', '골드리치 저금통', hunt.goldRichPiggyBank],
     ['rune', '폴로프리토', hunt.polloFritto, 'polloFritto']
   ];
@@ -256,7 +252,6 @@ function update() {
 
 function showDay(next) {
   day = next;
-  hunt.select(week.week, day, week.week === today.week ? today.day : 1);
   state.ui.activeDay = day;
   state.ui.lastDate = today.week + '-' + today.day;
   $('.list-title .target')?.remove();
@@ -335,7 +330,6 @@ function filters(open) {
 
 document.title = meta.title;
 const records = setupRecords(weeks, state);
-const hunt = setupHunt(weeks, icon, state);
 $('#brand').textContent = meta.title;
 $('#season').textContent = meta.season;
 $('#level').textContent = 'Lv.' + meta.targetLevel;
@@ -411,10 +405,8 @@ window.addEventListener('storage', event => {
   } catch { failure(); return; }
   const latest = load(failure);
   state.checked = latest.checked;
-  state.counters = latest.counters;
   state.memo = latest.memo;
   state.ui.theme = latest.ui.theme;
-  hunt.refresh();
   records.refresh();
   theme();
   update();

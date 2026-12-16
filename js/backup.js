@@ -22,6 +22,7 @@ export function validateBackup(data, weeks) {
     }
   }
   check(isRecord(checked) && Object.entries(checked).every(([k, v]) => tasks.has(k) && typeof v === 'boolean'));
+  // Retain older loot and counter data when importing or exporting a v1 code.
   check(isRecord(huntLogs) && Object.entries(huntLogs).every(([k, v]) => days.has(k) && validLog(v)));
   for (const w of weeks) check(validLog(huntTotals(huntLogs, 'w' + w.week + '-d1').weekly));
   check(isRecord(counters) && Object.entries(counters).every(([k, v]) => days.has(k) && validCounts(v)));

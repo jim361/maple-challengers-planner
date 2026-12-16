@@ -80,12 +80,12 @@ export function setupRecords(weeks, state) {
     pending = { data: data ?? blank(), before: localStorage.getItem(KEY) };
     $('confirm-title').textContent = reset ? '모든 기록을 초기화할까요?' : '이 코드로 복원할까요?';
     $('confirm-contents').textContent = reset
-      ? '모든 주차의 체크 기록, 카운터, 캐릭터 메모와 화면 설정이 삭제됩니다.'
+      ? '모든 주차의 체크 기록, 캐릭터 메모와 화면 설정이 삭제됩니다.'
       : '완료 ' + Object.values(data.checked).filter(Boolean).length + '건 · ' + (data.memo.job || '직업 미입력');
     const apply = $('apply-replace');
     $('replacement-warning').textContent = reset
-      ? '이전 버전의 기록과 타이머도 지워집니다. 필요하면 먼저 저장 코드를 복사하세요.'
-      : '현재 기록을 교체하고 타이머를 지웁니다. 필요하면 먼저 저장 코드를 복사하세요.';
+      ? '이전 버전의 기록도 지워집니다. 필요하면 먼저 저장 코드를 복사하세요.'
+      : '현재 기록을 이 코드의 내용으로 교체합니다. 필요하면 먼저 저장 코드를 복사하세요.';
     apply.textContent = reset ? '모든 기록 삭제' : '현재 기록 교체';
     apply.className = reset ? 'record-danger' : 'record-primary';
     $('record-confirm').hidden = false;

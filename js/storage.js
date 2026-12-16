@@ -1,10 +1,10 @@
 export const KEY = 'rtg_s5_state_v1';
-export const SESSION = 'rtg_s5_timer_v1';
+const LEGACY_SESSION = 'rtg_s5_timer_v1';
 const LEGACY = 'rtg_s5_counts_v1:';
 export const isRecord = obj => !!obj && typeof obj === 'object' && !Array.isArray(obj);
 export const validAmount = n => Number.isSafeInteger(n) && n >= 0;
-export const dayId = /^w[1-9]\d*-d[1-7]$/;
-export const countLimits = { mecha: 10, blast: 1, bank: 1 };
+const dayId = /^w[1-9]\d*-d[1-7]$/;
+const countLimits = { mecha: 10, blast: 1, bank: 1 };
 export const memoKeys = ['job', 'ability', 'seedRing', 'potionNote'];
 export const validCounts = obj => isRecord(obj) && Object.keys(obj).length === 3 &&
   Object.entries(countLimits).every(([key, max]) => validAmount(obj[key]) && obj[key] <= max);
@@ -82,21 +82,13 @@ export function replaceState(state, expectedRaw) {
   const replacement = { ...state, generation: crypto.randomUUID() };
   localStorage.setItem(KEY, JSON.stringify(replacement));
   // The generation also invalidates any remaining session in a sleeping tab.
-  try { sessionStorage.removeItem(SESSION); } catch { /* storage may be disabled */ }
+  try { sessionStorage.removeItem(LEGACY_SESSION); } catch { /* storage may be disabled */ }
 }
 
 export function saveMemo(key, value) {
   if (!memoKeys.includes(key) || typeof value !== 'string') throw new Error('메모 형식 오류');
   const state = read();
   state.memo = { ...blank().memo, ...state.memo, [key]: value };
-  localStorage.setItem(KEY, JSON.stringify(state));
-}
-
-export function saveCounts(id, values) {
-  if (!dayId.test(id) || !validCounts(values)) throw new Error('카운터 형식 오류');
-  const state = read();
-  if (!state.counters) throw new Error('카운터 이전 실패');
-  state.counters[id] = values;
   localStorage.setItem(KEY, JSON.stringify(state));
 }
 
