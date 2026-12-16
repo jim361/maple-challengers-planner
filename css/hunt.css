@@ -1,0 +1,216 @@
+/* The checklist and the always-on-top window share the same controls. */
+#hunt-tools { margin-top: 14px; }
+.hunt-panel {
+  container-type: inline-size;
+  background: linear-gradient(110deg, color-mix(in srgb, var(--accent) 5%, transparent), transparent 48%), var(--panel);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+  border-radius: 14px;
+  box-shadow: var(--light-edge);
+  padding: 13px 19px 16px;
+}
+.hunt-panel button { display: inline-flex; justify-content: center; align-items: center; gap: 6px; border-radius: 7px; font-weight: 600; }
+.hunt-panel button:not(:disabled):hover { background-color: var(--hover); color: var(--text); }
+.hunt-panel button:not(:disabled):active { transform: translateY(1px); }
+.hunt-panel button:disabled { cursor: default; opacity: .42; }
+.hunt-panel .ui { width: 16px; height: 16px; }
+.hunt-panel .item-icon { border: 0; background: none; padding: 0; width: 21px; height: 21px; }
+.hunt-top, .hunt-top h2, .hunt-options, .rune-actions, .rune-step, .hunt-note,
+.hunt-counts, .hunt-count>span, [data-field="items"] span { display: flex; align-items: center; }
+.hunt-top { gap: 10px; font-size: 12px; color: var(--muted); }
+.hunt-top h2 { gap: 7px; font: 700 17px/1.45 var(--display); color: var(--text); }
+.hunt-top [data-game] { display: flex; }
+.hunt-top .item-icon { width: 23px; height: 23px; }
+[data-field="day"] { font-weight: 700; color: var(--accent); background: color-mix(in srgb,var(--accent) 10%, transparent); border-radius: 5px; padding: 2px 7px; }
+[data-field="compact"] { font-size: 16px; color: var(--accent); font-weight: 800; }
+[data-act="fragments"] { font-size: 12px; color: var(--violet); background: var(--tag); padding: 4px 8px; }
+[data-field="meso"] { color: var(--amber); padding-left: 7px; margin-left: 1px; border-left: 1px solid var(--edge); }
+.hunt-panel [data-act="fragments"]:disabled { opacity: 1; }
+.hunt-top [data-act="fragments"] .item-icon { width: 17px; height: 17px; }
+[data-field="time"] { color: var(--amber); }
+.hunt-options { margin-left: auto; gap: 6px; }
+.hunt-options button { padding: 5px 9px; min-height: 30px; }
+.hunt-options button[aria-pressed="true"] { color: var(--accent); }
+.hunt-options [data-act="pip"] { font-size: 13px; border: 1px solid var(--edge); color: var(--text); background: var(--card); padding: 5px 11px; margin-left: 4px; }
+.hunt-options [data-act="fold"] { padding: 5px; }
+[data-act="fold"][aria-expanded="true"] .ui { transform: rotate(180deg); }
+.hunt-body { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px; margin-top: 12px; }
+.rune-board { display: grid; grid-template-columns: minmax(104px, 1fr) 1.24fr auto; align-items: center; gap: 16px; }
+.rune-time { max-width: 144px; }
+.rune-time strong { display: block; color: var(--accent); font: 750 clamp(34px, 4.5cqw, 46px)/1.1 'Segoe UI',sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.035em; text-align: center; }
+.soon .rune-time strong, .soon [data-field="compact"] { color: var(--amber); }
+.finished .rune-time strong { color: var(--exp); }
+.rune-track { display: flex; gap: 4px; height: 5px; margin-top: 8px; }
+.rune-track i { flex: 1; border-radius: 2px; background: linear-gradient(90deg, var(--aqua) var(--progress), transparent var(--progress)), var(--edge); }
+.rune-track i.current { background-color: color-mix(in srgb,var(--aqua) 28%,var(--edge)); }
+.rune-step { justify-content: center; gap: 6px; }
+.rune-step b { text-align: center; min-width: 64px; font-size: 15px; }
+.rune-step button { width: 28px; height: 28px; border: 1px solid var(--edge); color: var(--sub); }
+[data-act="prev"] .ui { transform: rotate(90deg); }
+[data-act="next"] .ui { transform: rotate(-90deg); }
+[data-field="items"] { font-size: 13px; color: var(--sub); line-height: 21px; font-weight: 600; text-align: center; margin-top: 7px; }
+[data-field="items"] span { gap: 6px; justify-content: center; }
+.hunt-panel [data-field="items"] .item-icon { width: 19px; height: 19px; }
+.rune-actions { gap: 5px; }
+.rune-actions [data-act="finish"] { min-height: 42px; color: var(--text); border: 1px solid var(--edge); padding: 0 9px; font-size: 13px; }
+.rune-actions:has([data-act="finish"]:not([hidden])) [data-act="toggle"] { width: 88px; font-size: 13px; }
+.rune-actions:has([data-act="finish"]:not([hidden])) [data-act="toggle"] .ui { display: none; }
+.rune-actions [data-act="toggle"] { background: var(--aqua); color: #0a302b; border-radius: 9px; min-height: 43px; width: 111px; font-size: 15px; font-weight: 800; }
+.rune-actions [data-act="toggle"]:not(:disabled):hover { background: #85eddc; color: #0a302b; }
+.running .rune-actions [data-act="toggle"] { background: var(--tag); color: var(--text); border: 1px solid var(--edge); }
+.hunt-panel :is([data-act="reset"],[data-act="clear"]) { flex: none; width: 34px; height: 36px; color: var(--muted); }
+.hunt-counts { gap: 10px; padding-left: 24px; border-left: 1px solid var(--edge); }
+.hunt-count { flex: 1; position: relative; display: grid; grid-template-columns: 32px 1fr; border: 1px solid var(--edge); border-radius: 10px; overflow: hidden; background: var(--card); }
+.hunt-count button:first-of-type { z-index: 1; }
+.hunt-count button:last-child::after { content: ""; position: absolute; inset: 0; }
+.hunt-count button:last-child:active { transform: none; }
+.hunt-count:has(button:last-child:enabled:hover) { border-color: var(--accent); }
+.hunt-count button:focus-visible { outline-offset: -2px; }
+.hunt-count>span { justify-content: center; grid-column: 1/-1; font-size: 13px; font-weight: 600; gap: 6px; padding-block: 6px 4px; color: var(--sub); }
+.hunt-count button { height: 34px; font-size: 18px; border-radius: 0; color: var(--muted); }
+.hunt-count button:last-child { gap: 0; justify-content: flex-start; font-size: 16px; padding-right: 10px; }
+.hunt-count b { flex: 1; text-align: right; color: var(--text); }
+.hunt-count small { flex: 1; text-align: left; white-space: pre; font-size: 13px; margin-right: 3px; }
+.hunt-count button span { color: var(--accent); font-size: 20px; }
+.hunt-count.reached { border-color: color-mix(in srgb, var(--accent) 48%, var(--edge)); background: color-mix(in srgb,var(--accent) 6%,var(--card)); }
+.reached button:last-child:disabled { opacity: 1; }
+.reached b, .reached button span { color: var(--accent); }
+.hunt-note { flex-wrap: wrap; gap: 5px 9px; margin-top: 11px; font-size: 13px; color: var(--amber); }
+.hunt-note button { padding: 4px 10px; background: var(--tag); color: var(--text); }
+.hunt-note button[data-act="confirm"] { color: var(--danger); }
+.hunt-note[data-field="extra"] { color: var(--sub); }
+.hunt-note .item-icon { height: 18px; width: 18px; }
+.hunt-panel.mini { border: none; padding: 11px 13px; border-radius: 0; min-height: 100vh; }
+.pip-body { background: var(--panel); }
+.mini .hunt-body { margin-top: 11px; }
+.mini .hunt-count button { height: 38px; }
+.mini .rune-time strong { font-size: 36px; }
+.drop-form, .drop-input, .drop-options, .drop-input label { display: flex; align-items: center; gap: 9px; }
+.drop-form { margin-top: 13px; gap: 22px; }
+.drop-form h3 { font-size: 16px; }
+.drop-form p { font-size: 13px; color: var(--sub); margin-top: 4px; }
+.drop-input { margin-left: auto; }
+.drop-input label { padding: 0 12px; border-radius: 8px; border: 1px solid var(--edge); background: var(--track); color: var(--sub); font-size: 13px; }
+.drop-input label:focus-within { border-color: var(--accent); }
+.drop-input input { width: 78px; padding-block: 8px; outline: 0; font-size: 16px; color: var(--text); font-weight: 700; text-align: right; cursor: text; }
+.drop-input label { white-space: nowrap; font-weight: 600; }
+.drop-input label:first-child { color: var(--violet); }
+.drop-input label:nth-child(2) { color: var(--amber); }
+.drop-input label:nth-child(2) input { width: 100px; }
+.drop-input input::placeholder { font-size: 13px; font-weight: 400; color: var(--muted); }
+.drop-input button { height: 42px; padding: 0 17px; background: var(--aqua); color: #0a302b; font-weight: 800; }
+.drop-options button { padding: 5px 9px; color: var(--sub); font-size: 13px; }
+@container (max-width: 1050px) {
+  .rune-step [data-field="round"] { display: none; }
+  [data-field="time"]::before { content: '룬 '; }
+}
+@container (max-width: 935px) {
+  .drop-form { flex-wrap: wrap; gap: 8px; }
+  .drop-options { margin-left: auto; }
+  .hunt-body { grid-template-columns: 1fr; gap: 14px; }
+  .rune-board { grid-template-columns: 1fr 1fr 1fr; }
+  .rune-time { width: 100%; justify-self: center; }
+  .rune-actions { justify-content: center; }
+  .hunt-counts { border-left: 0; padding-left: 0; }
+  .hunt-count { grid-template-columns: auto 28px 1fr; align-items: center; }
+  .hunt-count>span { grid-column: auto; padding: 9px 6px 9px 12px; }
+}
+@container (max-width: 820px) {
+  .drop-form { display: grid; gap: 10px; }
+  .drop-input { width: 100%; }
+  .drop-input label { flex: 1; min-width: 0; }
+  .drop-input label input, .drop-input label:nth-child(2) input { width: 100%; min-width: 0; }
+  .drop-options { margin-inline: auto; }
+}
+@container (max-width: 675px) {
+  .drop-form { flex-direction: column; align-items: stretch; margin-top: 12px; gap: 10px; }
+  .drop-options, .drop-input { margin: 0; justify-content: center; }
+  .drop-input label { flex: 1; }
+  .drop-input input { width: 100%; min-width: 0; }
+  .hunt-panel:not(.mini) [data-field="done"] { display: none; }
+  .hunt-top { gap: 6px; }
+  .hunt-top h2 { font-size: 15px; }
+  .hunt-options { gap: 3px; }
+  .hunt-options button { padding: 5px; }
+  .hunt-options [aria-pressed] span { display: none; }
+  .hunt-options [data-act="pip"] { margin-left: 0; font-size: 12px; padding-inline: 7px; }
+  .hunt-count { grid-template-columns: 30px 1fr; }
+  .hunt-count>span { grid-column: 1/-1; padding: 6px 0 2px; }
+  .rune-actions { gap: 3px; flex-wrap: wrap; }
+  .rune-actions [data-act="finish"] { min-height: 28px; width: 100%; font-size: 12px; }
+  .rune-actions:has([data-act="finish"]:not([hidden])) [data-act="toggle"] { min-width: 0; width: 100%; min-height: 32px; }
+  .rune-actions:has([data-act="finish"]:not([hidden])) [data-act="reset"] { height: 27px; }
+  .rune-board { gap: 8px; }
+  .rune-actions [data-act="toggle"] { min-width: 90px; width: 100%; font-size: 13px; }
+  .rune-time strong { font-size: 36px; }
+}
+@container (max-width: 465px) {
+  .mini [data-field="done"] { display: none; }
+  .hunt-panel:not(.mini) .hunt-top [data-act="fragments"] { flex-direction: column; line-height: 1.25; }
+  .hunt-panel:not(.mini) [data-game="hexa-mine"] { display: none; }
+  .hunt-panel:not(.mini) [data-field="meso"] { padding: 0; border: none; }
+  .hunt-top [data-act="fragments"] { min-width: 0; }
+  .drop-input { gap: 6px; }
+  .drop-input label { font-size: 12px; padding-inline: 7px; gap: 3px; }
+  .drop-input label:nth-child(2) { flex: 1.25; }
+  .drop-input button { font-size: 13px; padding-inline: 9px; }
+  .drop-form p { font-size: 12px; }
+  .hunt-top [data-act="fragments"] { padding-inline: 4px; font-size: 11px; gap: 2px; }
+  .hunt-panel:not(.mini) .hunt-top [data-game="rune"] { display: none; }
+  .hunt-top:has([data-field="compact"]:not([hidden])) [data-act="fragments"] { display: none; }
+  .hunt-top [data-field="done"] { font-size: 11px; }
+  .hunt-options [data-act="pip"] .ui { display: none; }
+  .hunt-body { margin-top: 8px; gap: 12px; }
+  .rune-board { grid-template-columns: .93fr 1.3fr .9fr; gap: 7px; }
+  .rune-time strong { font-size: clamp(29px,9cqw,37px); }
+  .rune-track { gap: 3px; }
+  .rune-step { gap: 2px; }
+  .rune-step button { width: 24px; height: 26px; }
+  .rune-step b { min-width: 52px; font-size: 13px; }
+  [data-field="items"] { font-size: 11px; margin-top: 4px; }
+  [data-field="items"] span { gap: 3px; }
+  .hunt-panel [data-field="items"] .item-icon { width: 16px; height: 16px; }
+  .rune-actions { flex-direction: column; gap: 1px; }
+  .rune-actions [data-act="toggle"] { min-width: 0; min-height: 35px; gap: 3px; }
+  .rune-actions .ui { width: 13px; height: 13px; }
+  .hunt-panel [data-act="reset"] { height: 24px; width: 100%; gap: 4px; }
+  [data-act="reset"]::after { content: '초기화'; font-size: 11px; }
+  .rune-actions:has([data-act="finish"]:not([hidden])):has([data-act="reset"]:not([hidden])) {
+    display: grid; grid-template-columns: 1fr 23px; gap: 2px;
+  }
+  .rune-actions [data-act="toggle"] { grid-column: 1/-1; }
+  .rune-actions [data-act="finish"] { padding-inline: 1px; }
+  .rune-actions:has([data-act="finish"]:not([hidden])) [data-act="reset"]::after { content: none; }
+  .hunt-counts { gap: 5px; }
+  .hunt-count { grid-template-columns: 25px 1fr; }
+  .hunt-count>span { font-size: 12px; gap: 3px; }
+  .hunt-count .item-icon { width: 18px; height: 18px; }
+  .hunt-count button:last-child { padding-right: 6px; font-size: 14px; }
+  .hunt-count button span { font-size: 17px; }
+  .hunt-count small { font-size: 11px; }
+  .hunt-panel [data-act="clear"] { width: 24px; }
+  .hunt-note { font-size: 12px; margin-top: 8px; }
+}
+@container (max-width: 383px) {
+  .hunt-top:has([data-field="compact"]:not([hidden])) [data-field="done"],
+  .hunt-panel:not(.mini) .hunt-top [data-field="done"] { display: none; }
+  .hunt-options [data-act="fold"] { padding-inline: 2px; }
+}
+@container (max-width: 318px) {
+  .rune-actions [data-act="finish"] { font-size: 11px; }
+  .mini [data-field="done"] { display: none; }
+  .hunt-panel:not(.mini) [data-act="fragments"] { padding: 2px; }
+  .mini .rune-time strong { font-size: 28px; }
+  .hunt-top [data-game], .rune-actions [data-act="toggle"] .ui { display: none; }
+  .hunt-top h2 { font-size: 13px; }
+  .hunt-top, .hunt-options { gap: 2px; }
+  .hunt-options [data-act="pip"] { font-size: 11px; padding-inline: 4px; }
+  .hunt-counts { gap: 3px; }
+  .hunt-count { grid-template-columns: 21px 1fr; }
+  .hunt-count>span { font-size: 11px; }
+  .hunt-count button:last-child { padding-right: 3px; }
+  .rune-time strong { font-size: 25px; }
+  .rune-board { gap: 4px; }
+}
+@media (max-width: 580px) {
+  .hunt-panel:not(.mini) { padding: 9px 10px 11px; }
+}

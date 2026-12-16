@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>메이플 챌린저스 육성 플래너</title>
+  <meta name="description" content="챌린저스 월드 시즌 5의 일차별 체크리스트, 사냥 타이머, 조각·메소 정산을 한곳에서 관리하세요.">
+  <link rel="canonical" href="https://jim361.github.io/maple-challengers-planner/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="메이플 챌린저스 육성 플래너">
+  <meta property="og:description" content="시즌 5 육성 체크리스트와 사냥 타이머, 조각·메소 정산을 설치 없이 사용하세요.">
+  <meta property="og:url" content="https://jim361.github.io/maple-challengers-planner/">
+  <meta property="og:image" content="https://jim361.github.io/maple-challengers-planner/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="메이플 챌린저스 육성 플래너 · 챌린저스 월드 시즌 5">
+  <link rel="icon" href="./assets/leaf.svg">
+  <link rel="preload" as="font" type="font/otf" href="./assets/Maplestory%20OTF%20Bold.otf" crossorigin>
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/hunt.css">
+  <link rel="stylesheet" href="./css/records.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></symbol>
+    <symbol id="goal" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="progress" viewBox="0 0 24 24"><path d="M4 19V13m7.5 6V9M19 19V4" stroke-width="3.2"/></symbol>
+    <symbol id="gem" viewBox="0 0 24 24"><path d="m2 9 5-6h10l5 6-10 12zM2 9h20M12 21 8 9l4-6 4 6z"/></symbol>
+    <symbol id="coins" viewBox="0 0 24 24"><ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v8c0 2 3 3 6 3m8-11v2M2 10c0 2 3 3 6 3"/><circle cx="16" cy="15" r="6"/><path d="M16 13v4"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 6 4.5 6M18 5h4q0 6-4.5 6M12 15v6m-4 0h8"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="filter-icon" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="warn" viewBox="0 0 24 24"><path d="m10 4-8 14q-1 3 2 3h16q3 0 2-3L14 4q-2-3-4 0Z"/><path d="M12 9v4m0 4v.1"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="pip" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><rect x="12" y="11" width="7" height="6" rx="1" fill="currentColor"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a8.5 8.5 0 1 1 1.3 7"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="bell" viewBox="0 0 24 24"><path d="M5 11c0-5 3-7 7-7s7 2 7 7l2 6H3l2-6ZM10 20q2 2 4 0M12 2v2"/></symbol>
+    <symbol id="journal" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 8h4m-4 4h4m-4 4h4m4-8h5m-5 4h5m-5 4h3"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4M9 7l3-3a5.65 5.65 0 0 1 8 8l-3 3M15 17l-3 3a5.65 5.65 0 0 1-8-8l3-3"/></symbol>
+  </svg>
+  <template id="hunt-template">
+    <section class="hunt-panel" aria-label="사냥 보조">
+      <div class="hunt-top">
+        <h2><span data-game="rune"></span>사냥 타이머</h2>
+        <span data-field="day"></span>
+        <span data-field="done"></span>
+        <span data-field="compact" hidden></span>
+        <button data-act="fragments"><span data-game="hexa-mine"></span><span data-field="loot"></span><span data-field="meso"></span></button>
+        <div class="hunt-options">
+          <button data-act="sound"><svg class="ui"><use href="#audio"/></svg><span>소리</span></button>
+          <button data-act="notify" aria-label="PC 알림"><svg class="ui"><use href="#bell"/></svg><span>PC 알림</span></button>
+          <button data-act="pip"><svg class="ui"><use href="#pip"/></svg><span>미니창 열기</span></button>
+          <button data-act="fold" aria-expanded="true" aria-label="타이머 접기"><svg class="ui"><use href="#down"/></svg></button>
+        </div>
+      </div>
+      <div class="hunt-body">
+        <div class="rune-board">
+          <div class="rune-time">
+            <strong data-field="total-time" role="timer" aria-label="사냥 종료까지 남은 시간"></strong>
+            <div class="rune-track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="rune-info">
+            <div class="rune-step">
+              <button data-act="prev" aria-label="이전 룬" title="이전 룬으로 이동"><svg class="ui"><use href="#down"/></svg></button>
+              <b><span data-field="round"></span> <span data-field="time" aria-label="다음 룬까지 남은 시간"></span></b>
+              <button data-act="next" aria-label="다음 룬" title="다음 룬으로 이동"><svg class="ui"><use href="#down"/></svg></button>
+            </div>
+            <div data-field="items" aria-live="polite"></div>
+          </div>
+          <div class="rune-actions">
+            <button data-act="toggle"><svg class="ui"><use href="#play"/></svg><span>사냥 시작</span></button>
+            <button data-act="finish">사냥 종료</button>
+            <button data-act="reset" aria-label="타이머 초기화" title="타이머만 초기화"><svg class="ui"><use href="#again"/></svg></button>
+          </div>
+        </div>
+        <div class="hunt-counts">
+          <button data-act="clear" title="이 일차의 사용 횟수 초기화" aria-label="사용 횟수 초기화"><svg class="ui"><use href="#again"/></svg></button>
+        </div>
+      </div>
+      <form class="drop-form" hidden>
+        <div>
+          <h3 data-field="prompt"></h3>
+          <p data-field="totals"></p>
+        </div>
+        <div class="drop-input">
+          <label>조각<input name="fragments" type="text" inputmode="numeric" autocomplete="off" aria-label="솔 에르다 조각 개수" placeholder="0">개</label>
+          <label>메소<input name="mesoMan" type="text" inputmode="numeric" autocomplete="off" aria-label="획득 메소 (만 메소)" placeholder="0">만</label>
+          <button type="submit" data-act="save-drops">기록 저장</button>
+        </div>
+        <div class="drop-options">
+          <button type="button" data-act="skip-drops">기록 없이 종료</button>
+          <button type="button" data-act="cancel-drops">취소</button>
+        </div>
+      </form>
+      <div class="hunt-note" data-field="extra" hidden></div>
+      <div class="hunt-note" data-field="pinned" hidden>
+        <span></span><button data-act="switch"></button>
+      </div>
+      <div class="hunt-note" data-field="confirm" hidden>
+        <span></span><button data-act="cancel">취소</button><button data-act="confirm">초기화</button>
+      </div>
+      <p class="hunt-note" data-field="message" role="status" hidden></p>
+    </section>
+  </template>
+  <section id="start" class="wrap" role="status">
+    <strong>메이플 챌린저스 육성 플래너</strong>
+    <p id="message">일정을 불러오고 있습니다.</p>
+    <noscript>브라우저에서 자바스크립트를 켜 주세요.</noscript>
+  </section>
+  <div id="app" hidden>
+    <header class="masthead">
+      <div class="wrap row">
+        <a href="#app" class="brand"><img src="./assets/leaf.svg" alt="" width="32" height="32"><span id="brand"></span></a>
+        <nav id="quick-links" aria-label="공략 바로가기"></nav>
+        <button id="guide" class="plain"><svg class="ui"><use href="#book"/></svg>공략 가이드</button>
+        <button id="records" class="plain" aria-haspopup="dialog"><svg class="ui"><use href="#journal"/></svg>내 기록</button>
+        <button id="share" class="square" aria-label="공유 링크 복사" title="공유 링크 복사"><svg class="ui"><use href="#link"/></svg></button>
+        <button id="theme" class="square" aria-label="라이트 모드로 전환"><svg class="ui"><use href="#sun"/></svg></button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div id="season"></div>
+          <h1 id="title"></h1>
+          <div class="hero-meta">
+            <svg class="ui"><use href="#goal"/></svg>시즌 목표 <b id="level"></b><span id="tier-goal">· <b id="target-tier"></b></span>
+            <span class="divider"></span><svg class="ui"><use href="#calendar"/></svg><span id="duration"></span>
+          </div>
+        </div>
+      </section>
+      <p id="storage-alert" class="wrap warning" role="alert" hidden>브라우저 저장소를 사용할 수 없어 이 창에서만 변경이 유지됩니다. 기존 저장 기록은 덮어쓰지 않습니다.</p>
+      <div class="wrap report">
+        <div class="stats" aria-label="주간 현황">
+          <section class="metric">
+            <h2><svg class="ui"><use href="#progress"/></svg>주간 진행률</h2>
+            <div class="reading"><strong id="percent"></strong><span id="total"></span></div>
+            <div class="meter" role="progressbar" aria-label="주간 진행률" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+          </section>
+          <section class="metric">
+            <h2><svg class="ui"><use href="#gem"/></svg>결정석</h2>
+            <div class="reading"><strong id="crystals"></strong><span id="limit"></span></div>
+            <div id="boss-split" class="caption"></div>
+          </section>
+          <section class="metric">
+            <h2><svg class="ui"><use href="#coins"/></svg>남은 예정 지출</h2>
+            <div class="reading"><strong id="remaining"></strong><span>메소</span></div>
+            <div class="caption" id="budget"></div>
+          </section>
+          <button class="metric" id="summary" aria-expanded="false" aria-controls="summary-body">
+            <span class="label"><svg class="ui"><use href="#cup"/></svg>주간 정산 목표<svg class="ui arrow"><use href="#down"/></svg></span>
+            <span class="reading"><strong id="tier"></strong></span>
+            <span class="caption" id="final"></span>
+          </button>
+        </div>
+        <div id="summary-body" hidden><dl></dl></div>
+        <p class="warning" id="over" role="alert" hidden>주간 결정석 판매 한도를 초과했습니다. 실전 보스 체크를 확인해 주세요.</p>
+      </div>
+      <div class="wrap planner">
+        <div class="week row">
+          <nav id="weeks" aria-label="주차 선택"></nav>
+          <span id="range"></span>
+          <span class="reset" title="매주 목요일 00시, 한국 시간 기준"><svg class="ui"><use href="#time"/></svg>주간 초기화 <b id="clock"></b></span>
+        </div>
+        <nav id="days" aria-label="일차 선택"></nav>
+        <div id="hunt-tools"></div>
+        <div class="tools row">
+          <div class="row list-title"><h2 id="focus"></h2><span id="count"></span></div>
+          <div class="actions row">
+            <label class="switch"><input type="checkbox" id="incomplete" role="switch"><span></span>미완료만 보기</label>
+            <button class="filter" id="filter" aria-expanded="false" aria-controls="phases">
+              <svg class="ui"><use href="#filter-icon"/></svg><span>전체 분류</span><svg class="ui arrow"><use href="#down"/></svg>
+            </button>
+            <div id="phases" role="group" aria-label="분류 필터" hidden></div>
+          </div>
+        </div>
+        <div id="schedule"></div>
+        <section id="empty" hidden>
+          <h3></h3>
+          <button class="filter">필터 초기화</button>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span>비공식 팬 제작 스케줄러 · 메이플스토리 서체 적용 (출처: <a href="./assets/FONT-NOTICE.txt" target="_blank" rel="noopener">NEXON MapleStory</a>)</span>
+      <span id="sources"></span>
+    </footer>
+    <div id="share-notice" role="status" hidden>플래너 링크를 복사했습니다. 내 기록은 공유되지 않습니다.</div>
+    <dialog id="share-dialog" aria-labelledby="share-title">
+      <div class="row"><h2 id="share-title">플래너 공유</h2><form method="dialog"><button class="square" aria-label="닫기"><svg class="ui"><use href="#close"/></svg></button></form></div>
+      <p>아래 주소를 복사해 친구에게 보내세요. 각자의 기록은 사용 중인 브라우저에 저장됩니다.</p>
+      <input id="share-url" type="text" readonly aria-label="플래너 공유 주소">
+    </dialog>
+    <dialog id="guide-dialog" aria-labelledby="guide-title">
+      <div class="row"><h2 id="guide-title">공략 가이드</h2><form method="dialog"><button class="square" aria-label="닫기"><svg class="ui"><use href="#close"/></svg></button></form></div>
+      <dl></dl><div class="related"></div>
+    </dialog>
+    <dialog id="records-dialog" aria-labelledby="records-title">
+      <div class="row">
+        <h2 id="records-title">내 기록</h2>
+        <form method="dialog"><button class="square" aria-label="닫기"><svg class="ui"><use href="#close"/></svg></button></form>
+      </div>
+      <nav class="record-nav" aria-label="내 기록 메뉴">
+        <button data-tab="earnings" aria-pressed="true">사냥 정산</button>
+        <button data-tab="character" aria-pressed="false">캐릭터 메모</button>
+        <button data-tab="backup" aria-pressed="false">백업·복원</button>
+      </nav>
+      <section id="earnings">
+        <h3 id="earnings-title"></h3>
+        <div class="earned">
+          <div><span>솔 에르다 조각</span><strong id="week-fragments"></strong></div>
+          <div><span>획득 메소</span><strong id="week-meso"></strong></div>
+        </div>
+        <table aria-label="일차별 사냥 정산">
+          <thead><tr><th>일차</th><th>조각</th><th>메소</th></tr></thead>
+          <tbody id="earnings-days"></tbody>
+        </table>
+        <p class="record-help">사냥 타이머 상단의 조각·메소 수량을 누르면 그날의 합계를 수정할 수 있습니다.</p>
+      </section>
+      <section id="character" hidden>
+        <div class="row"><h3>내 캐릭터</h3><span id="memo-state" role="status"></span></div>
+        <label>직업<input name="job" autocomplete="off" placeholder="예) 아크메이지(불,독)"></label>
+        <label>어빌리티 첫 줄 목표<input name="ability" autocomplete="off" placeholder="목표 옵션과 수치를 적어 두세요"></label>
+        <label>시드링 종류와 레벨<input name="seedRing" autocomplete="off" placeholder="예) 컨티 3레벨, 리레 4레벨"></label>
+        <label>1일차 일반 보약 배분<textarea name="potionNote" rows="4" placeholder="먼저 올릴 스탯과 분배 순서"></textarea></label>
+      </section>
+      <section id="backup" hidden>
+        <h3>저장 코드 내보내기</h3>
+        <p class="record-help">체크 기록, 사냥 정산, 카운터, 메모와 화면 설정을 옮길 수 있습니다. 진행 중인 타이머와 미저장 입력은 제외됩니다.</p>
+        <button class="record-primary" id="copy-code">저장 코드 복사</button>
+        <textarea id="export-code" readonly rows="3" aria-label="내보낸 저장 코드" hidden></textarea>
+        <p class="record-help">코드에 메모 원문이 포함됩니다. 다른 사람에게 공유하지 마세요.</p>
+        <h3>다른 PC의 기록 불러오기</h3>
+        <textarea id="import-code" rows="3" aria-label="불러올 저장 코드" placeholder="저장 코드를 붙여 넣으세요" spellcheck="false"></textarea>
+        <button id="inspect-code" class="record-secondary">코드 확인</button>
+        <button class="danger-text" id="reset-data">전체 초기화</button>
+        <div id="record-confirm" hidden>
+          <h3 id="confirm-title"></h3>
+          <p id="confirm-contents"></p>
+          <p id="replacement-warning"></p>
+          <div><button id="cancel-replace" class="record-secondary">취소</button>
+            <button id="apply-replace"></button></div>
+        </div>
+        <p id="backup-status" role="status"></p>
+      </section>
+    </dialog>
+  </div>
+  <script>
+    const message = document.getElementById('message');
+    if (location.protocol === 'file:') {
+      message.textContent = '폴더에서 start.cmd를 실행해 주세요. 또는 이 폴더에서 python -m http.server 8000 --bind 127.0.0.1 을 실행한 뒤 http://127.0.0.1:8000 에 접속하세요.';
+    } else {
+      import('./js/app.js').catch(error => {
+        console.error(error);
+        message.textContent = '일정을 불러오지 못했습니다. 서버와 data/weeks.json 파일을 확인한 후 새로고침해 주세요.';
+      });
+    }
+  </script>
+</body>
+</html>
