@@ -70,7 +70,68 @@
     "burning-beyond": "https://assets.meaegi.com/wz/img/e1/0a/e10ab4a21b9e34e955f219d9f2f75e7d9cea1638b256739e5fe3727887d65930.png",
     "emblem": "https://media.maplestorywiki.net/yetidb/Eqp_Gold_Maple_Leaf_Emblem.png",
     "secondary-weapon": "https://media.maplestorywiki.net/yetidb/Eqp_Virtues_Medallion.png",
-    "boss-doping": "https://media.maplestorywiki.net/yetidb/Use_VIP_Buff_%28Stats%29.png"
+    "boss-doping": "https://media.maplestorywiki.net/yetidb/Use_VIP_Buff_%28Stats%29.png",
+    "제트 부스터": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/88a5497dbf78560b6334.png",
+    "스키드 대쉬": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/90f9d0dbbce1cfa6ec4c.png",
+    "오픈게이트 : GX-9": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/b9e69e3dd1bd095d9396.png",
+    "메카닉 부스터": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/f7f927243d8a2c65d0bb.png",
+    "호밍 미사일": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/9ee63121d69338555c2c.png",
+    "서포트 프로토콜": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/c2032c4b8c6623f035b8.png",
+    "로봇 팩토리 : RM1": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/599490b74e4556e8e6bc.png",
+    "벙커 쉘": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/b40a14dae75457e802c0.png",
+    "럭키 다이스": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/6b882384ded68931c90b.png",
+    "플랭커 : B-27": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/1591704cada495bea99d.png",
+    "매시브 파이어 : IRON-B": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/5dde9c507fbf4053f138.png",
+    "디스토션 필드": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/c8fec2bb17b5ad2e72d8.png",
+    "멀티플 옵션 : M-FL": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/e0a0dbb3b619c441faf3.png",
+    "매시브 파이어 : IRON-B-리인포스": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/9f828ad155a6395580a8.png",
+    "매시브 파이어 : IRON-B-보스 킬러": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/27a635ad81ffb451a863.png",
+    "디스토션 필드-리인포스": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/65feff4e3e68587b3eee.png",
+    "디스토션 필드-보스 킬러": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/acd9434051b47dce9db5.png",
+    "로봇 스쿼드-리인포스": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/fb9df48e583cb0cd2fae.png",
+    "멀티플 옵션 : 풀 디플로이": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/c8284bb2a83e62122e44.png",
+    "윌 오브 리버티": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/f58700479bb4e388f6b4.png",
+    "봄버 타임": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/58002a7f66734ba32f9c.png",
+    "프론트라인 포트리스": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/afaa999d64e0d39b4050.png",
+    "마이크로 미사일 컨테이너": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/84914d7afe76ba2343c6.png",
+    "메탈아머 전탄발사": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/ae5da87ba750d8077df0.png",
+    "메카 캐리어": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/16455a926cba10d4cd0a.png",
+    "매시브 파이어 : IRON-B VI": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/bdcb40bcf1f429004d69.png",
+    "그라운드 제로": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/36db58b6d7e23c0aa4e4.png",
+    "버스터 스테이션": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/a92fcd7a4d7e48da1f8f.png",
+    "쓸만한 샤프 아이즈": "https://media.maplestorywiki.net/yetidb/Skill_Sharp_Eyes.png",
+    "쓸만한 컴뱃 오더스": "https://media.maplestorywiki.net/yetidb/Skill_Combat_Orders.png",
+    "에르다 노바": "https://media.maplestorywiki.net/yetidb/Skill_Erda_Nova.png",
+    "쓸만한 홀리 심볼": "https://media.maplestorywiki.net/yetidb/Skill_Holy_Symbol.png",
+    "레지스탕스 라인 인팬트리": "https://media.maplestorywiki.net/yetidb/Skill_Resistance_Infantry.png",
+    "메이플월드 여신의 축복": "https://media.maplestorywiki.net/yetidb/Skill_Maple_World_Goddess%27s_Blessing.png",
+    "로디드 다이스": "https://media.maplestorywiki.net/yetidb/Skill_Loaded_Dice.png",
+    "오버 드라이브": "https://media.maplestorywiki.net/yetidb/Skill_Overdrive.png",
+    "솔 야누스": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Janus.png",
+    "솔 헤카테": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate.png",
+    "스틱스": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_Styx.png",
+    "플레게톤": "https://media.maplestorywiki.net/yetidb/Skill_Sol_Hecate_Phlegethon.png",
+    "소울 컨트랙트": "https://media.maplestorywiki.net/yetidb/Skill_Terms_and_Conditions.png",
+    "리스트레인트 링": "https://media.maplestorywiki.net/yetidb/Skill_Ring_of_Restraint.png",
+    "리스트레인트 링 장비": "https://media.maplestorywiki.net/yetidb/Eqp_Ring_of_Restraint.png",
+    "에르다 퍼미에이션": "https://open.api.nexon.com/static/maplestory/skill/icon/KBPCLHPAMC",
+    "퓨어 골드 엔진": "https://media.maplestorywiki.net/yetidb/Eqp_Pure_Gold_Engine.png",
+    "퓨어 골드 머신 암": "https://media.maplestorywiki.net/yetidb/Eqp_Pure_Gold_Machine_Arm.png",
+    "퓨어 골드 머신 레그": "https://media.maplestorywiki.net/yetidb/Eqp_Pure_Gold_Machine_Leg.png",
+    "퓨어 골드 바디 프레임": "https://media.maplestorywiki.net/yetidb/Eqp_Pure_Gold_Body_Frame.png",
+    "퓨어 골드 트랜지스터": "https://media.maplestorywiki.net/yetidb/Eqp_Pure_Gold_Transistor.png",
+    "메카닉": "https://maple.dwjeong.com/assets/encyclopedia/mechanic-remaster/2c84b8d3b55817379b78.png",
+    "메카닉 일러스트": "https://media.maplestorywiki.net/yetidb/ClassArtwork_Mechanic_%28Black_Heaven%2C_Female%29.png",
+    "소멸의 여로": "https://media.maplestorywiki.net/yetidb/MapIcon_Road_of_Vanishing.png",
+    "츄츄 아일랜드": "https://media.maplestorywiki.net/yetidb/MapIcon_ChewChew.png",
+    "레헬른": "https://media.maplestorywiki.net/yetidb/MapIcon_Lacheln.png",
+    "아르카나": "https://media.maplestorywiki.net/yetidb/MapIcon_Arcana.png",
+    "모라스": "https://media.maplestorywiki.net/yetidb/MapIcon_Morass.png",
+    "에스페라": "https://media.maplestorywiki.net/yetidb/MapIcon_esfera.png",
+    "셀라스": "https://media.maplestorywiki.net/yetidb/MapIcon_Sellas.png",
+    "문브릿지": "https://media.maplestorywiki.net/yetidb/MapIcon_moonBridge.png",
+    "고통의 미궁": "https://media.maplestorywiki.net/yetidb/MapIcon_TheLabyrinthOfSuffering.png",
+    "리멘": "https://media.maplestorywiki.net/yetidb/MapIcon_Limen.png"
   },
   "iconVariants": {
     "extremeCrystal": "https://maplebuild.kr/assets/images/exp/fc.png",
@@ -92,6 +153,232 @@
       "y": 928,
       "size": 58
     }
+  },
+  "mechanic": {
+    "title": "메카닉 리마스터 공략",
+    "basis": "2026.12.15 테스트월드 기준",
+    "creator": "체인품",
+    "video": "https://www.youtube.com/watch?v=c5G49x2pbUU",
+    "aliases": {
+      "메여축": "메이플월드 여신의 축복",
+      "엔버 링크": "소울 컨트랙트",
+      "리레": "리스트레인트 링",
+      "마미컨": "마이크로 미사일 컨테이너",
+      "전탄발사": "메탈아머 전탄발사",
+      "인팬트리": "레지스탕스 라인 인팬트리",
+      "풀 디플로이": "멀티플 옵션 : 풀 디플로이",
+      "매시브 파이어": "매시브 파이어 : IRON-B",
+      "쓸심": "쓸만한 홀리 심볼",
+      "쓸샵": "쓸만한 샤프 아이즈",
+      "쓸컴뱃": "쓸만한 컴뱃 오더스",
+      "오픈게이트": "오픈게이트 : GX-9",
+      "플랭커": "플랭커 : B-27",
+      "멀티플 옵션": "멀티플 옵션 : M-FL",
+      "로봇 팩토리": "로봇 팩토리 : RM1",
+      "매시브 파이어 VI": "매시브 파이어 : IRON-B VI",
+      "매시브 파이어 · 리인포스": "매시브 파이어 : IRON-B-리인포스",
+      "매시브 파이어 · 보스 킬러": "매시브 파이어 : IRON-B-보스 킬러",
+      "디스토션 필드 · 리인포스": "디스토션 필드-리인포스",
+      "디스토션 필드 · 보스 킬러": "디스토션 필드-보스 킬러",
+      "로봇 스쿼드 · 리인포스": "로봇 스쿼드-리인포스",
+      "엔진": "퓨어 골드 엔진",
+      "머신 암": "퓨어 골드 머신 암",
+      "머신 레그": "퓨어 골드 머신 레그",
+      "바디 프레임": "퓨어 골드 바디 프레임",
+      "트랜지스터": "퓨어 골드 트랜지스터"
+    },
+    "sections": [
+      {
+        "label": "시퀀스·딜사이클",
+        "title": "스킬 시퀀스와 보스 딜사이클",
+        "clips": [["시퀀스", 901], ["평딜", 986], ["준극딜", 1039], ["극딜", 1051], ["오리진", 1060]],
+        "cards": [
+          {
+            "title": "극딜 시퀀스",
+            "wide": true,
+            "steps": ["메여축", "윌 오브 리버티", "메카 캐리어", "오버 드라이브", "프론트라인 포트리스", "봄버 타임", "엔버 링크", "버스터 스테이션", "리레"],
+            "note": "스틱스를 오버 드라이브에 감응했다면 오버 드라이브를 맨 앞으로 옮겨도 됩니다."
+          },
+          {
+            "title": "준극딜 시퀀스",
+            "steps": ["오버 드라이브", "메카닉 부스터", "엔버 링크"]
+          },
+          {
+            "title": "챌린저스에서 엔버 링크가 없다면",
+            "steps": ["오버 드라이브", "윌 오브 리버티", "메카닉 부스터"],
+            "note": "가운데는 임의 스킬입니다. 오버 드라이브의 재사용 대기시간은 별도로 확인하세요."
+          },
+          {
+            "title": "2분 극딜",
+            "wide": true,
+            "start": "극딜 시퀀스",
+            "chain": ["마미컨", "디스토션 필드", "전탄발사", "인팬트리", "풀 디플로이", "매시브 파이어"],
+            "note": "마미컨이나 디스토션 필드가 쿨타임이면 기다리지 말고 다음 스킬로 넘어갑니다. 마지막에는 평딜을 이어갑니다."
+          },
+          {
+            "title": "준극딜",
+            "start": "준극딜 시퀀스",
+            "chain": ["인팬트리", "풀 디플로이"],
+            "note": "마미컨과 디스토션 필드도 쿨타임이 돌아오는 대로 사용합니다."
+          },
+          {
+            "title": "오리진 극딜",
+            "rows": [["그라운드 제로", "2분 극딜 스킬을 쓴 직후에 사용합니다."]],
+            "note": "영상에서는 리레 4레벨의 지속 시간 15초와 긴 컷신을 고려해 바인드 손실을 줄이는 선오리진을 권장합니다."
+          },
+          {
+            "title": "평딜 운용",
+            "wide": true,
+            "skills": ["매시브 파이어", "마미컨", "디스토션 필드"],
+            "note": "매시브 파이어로 평딜을 넣으면서 20초 주기 스킬을 바로 사용합니다. 영상의 2초뚝·리레 4레벨 기준으로 아껴 썼을 때 1,154조, 즉시 썼을 때 1,162조입니다."
+          }
+        ]
+      },
+      {
+        "label": "스킬·코강",
+        "title": "이동기와 핵심 스킬 · 코어 강화",
+        "clips": [["이동기", 115], ["딜링기", 506], ["하이퍼", 601], ["5차 코강", 749], ["6차 코강", 861]],
+        "cards": [
+          {
+            "title": "이동기",
+            "rows": [
+              ["제트 부스터", "더블 점프와 공중 대시는 게이지를 ¼씩 씁니다. 윗점은 소모하지 않습니다. 점대점은 제트 부스터를 키에 등록하면 편합니다."],
+              ["부스터 전개", "공중에서 ↓와 점프를 같이 누른 뒤 ↓만 떼면 최대 4초간 체공합니다.", "제트 부스터"],
+              ["스키드 대쉬", "발판 끝에서 자동으로 멈춥니다. 평타를 캔슬해 회피할 수 있습니다."]
+            ]
+          },
+          {
+            "title": "유틸리티와 자동 공격",
+            "rows": [
+              ["오픈게이트", "텔레포트 판정이며 내부 쿨타임은 2초입니다. 우클릭으로 본인 전용으로 설정합니다."],
+              ["벙커 쉘", "3초 무적 · 재사용 대기시간 60초"],
+              ["서포트 프로토콜", "5초마다 HP 8% 회복"]
+            ],
+            "skills": ["호밍 미사일", "플랭커", "멀티플 옵션"],
+            "note": "세 스킬은 자동으로 공격합니다. 플랭커는 200타 기준입니다."
+          },
+          {
+            "title": "재사용 대기시간별 공격 스킬",
+            "wide": true,
+            "groups": [
+              ["평타", ["매시브 파이어"]],
+              ["20초", ["디스토션 필드", "마미컨"], "디스토션은 전방에 즉시 발동해 보스가 순간 이동하면 빗나갈 수 있습니다. 마미컨은 거리에 상관없이 거의 즉시 적중합니다."],
+              ["60초", ["멀티플 옵션 : 풀 디플로이", "레지스탕스 라인 인팬트리"]],
+              ["120초", ["프론트라인 포트리스", "메탈아머 전탄발사", "메카 캐리어", "버스터 스테이션"], "포트리스는 20초간 데미지가 증가하고 자동 포격합니다. 전탄발사는 단발로 변경됐으며 메카 캐리어는 최대 5회 공격합니다. 버스터 스테이션은 6차 스킬입니다."],
+              ["오리진", ["그라운드 제로"], "공격은 즉시 들어가고 컷신은 깁니다."]
+            ]
+          },
+          {
+            "title": "하이퍼 패시브 5개",
+            "skills": ["매시브 파이어 · 리인포스", "매시브 파이어 · 보스 킬러", "디스토션 필드 · 리인포스", "디스토션 필드 · 보스 킬러", "로봇 스쿼드 · 리인포스"],
+            "note": "자동 배분을 그대로 사용합니다."
+          },
+          {
+            "title": "5차 코어 강화 순서",
+            "skills": ["쓸심", "오버 드라이브", "에르다 노바"],
+            "note": "쓸심을 먼저 올리고 보스 전에 오버 드라이브와 에르다 노바를 30레벨로 맞춥니다. 이후 직업 코어와 강화 코어를 올립니다. 강화 코어 목록 끝의 미사용 2개는 제외하고, 패시브용 쓸만한 스킬은 26레벨로 맞춥니다."
+          },
+          {
+            "title": "6차 코어 강화",
+            "wide": true,
+            "rows": [["매시브 파이어 VI", "환산 주스탯의 추천 순서를 참고하되, 실전 평타 비중이 낮은 매시브 파이어는 뒤로 미룹니다. 영상에서는 효율을 표기값의 ½~⅔ 정도로 봅니다."]]
+          }
+        ]
+      },
+      {
+        "label": "세팅",
+        "title": "추천 세팅",
+        "clips": [["어빌", 1160], ["쿨뚝", 1181], ["시드링", 1289], ["온오프", 1328], ["전용 장비", 1353], ["헤카테", 1392], ["펫 버프", 1420]],
+        "cards": [
+          {
+            "title": "어빌리티와 시드링",
+            "rows": [
+              ["어빌리티", "보스 공격 시 데미지 → 상태 이상 대상 추가 데미지 → 공격력 (보상공)", "ability"],
+              ["리스트레인트 링", "4레벨 구매와 5레벨 연마석 투자 모두 리레를 우선합니다.", "리스트레인트 링 장비"]
+            ]
+          },
+          {
+            "title": "쿨타임 감소 모자",
+            "rows": [
+              ["환산 6~7만대 이하", "가성비는 2~3초뚝이 좋습니다. 챌린저스에서는 도전자 2초뚝으로 충분합니다.", null],
+              ["환산 8~9만대 이상", "4~5초 이상을 권장합니다.", null]
+            ]
+          },
+          {
+            "title": "온오프 스킬 4개",
+            "skills": ["멀티플 옵션", "로디드 다이스", "솔 헤카테", "에르다 퍼미에이션"],
+            "note": "로디드 다이스는 보스에서 5, 사냥에서 6을 선택합니다."
+          },
+          {
+            "title": "펫 버프 5개",
+            "skills": ["메카닉 부스터", "럭키 다이스", "쓸심", "쓸샵", "쓸컴뱃"]
+          },
+          {
+            "title": "메카닉 전용 장비 · 퓨어 골드 5세트",
+            "skills": ["엔진", "트랜지스터", "머신 암", "머신 레그", "바디 프레임"],
+            "note": "엔진은 공격력, 트랜지스터는 DEX, 암은 STR입니다. 엔진은 놀긍 떡작을 하고, 고스펙에서는 6리턴으로 공격력 +24를 노립니다."
+          },
+          {
+            "title": "솔 헤카테 감응",
+            "pairs": true,
+            "groups": [
+              ["1분 주기", ["스틱스", "오버 드라이브"]],
+              ["시퀀스 맨 앞", ["플레게톤", "메여축"], "감응 시 1초 무적을 활용합니다."]
+            ]
+          }
+        ]
+      },
+      {
+        "label": "사냥터",
+        "title": "아케인리버 추천 사냥터",
+        "clips": [["사냥", 1433]],
+        "cards": [
+          {
+            "title": "리마스터 이후 제자리 사냥",
+            "wide": true,
+            "skills": ["로봇 팩토리", "솔 야누스"],
+            "note": "로봇 런처와 마그네틱 필드는 삭제됐습니다. 사냥용 설치기인 로봇 팩토리는 공중 3층까지 커버합니다. 챌린저스에서는 6차 이후 솔 야누스 30레벨과 함께 쓰면 대부분 제자리에서 사냥할 수 있습니다."
+          },
+          {
+            "title": "지역별 추천 맵과 마릿수",
+            "wide": true,
+            "maps": [
+              ["소멸의 여로", "숨겨진 호숫가", 37],
+              ["츄츄 아일랜드", "알록달록 숲지대 2", 34],
+              ["레헬른", "닭이 뛰노는 곳 3", 39],
+              ["아르카나", "동굴 윗길", 37],
+              ["모라스", "그날의 트뤼에페 2", 40],
+              ["에스페라", "거울에 비친 빛의 신전 2", 38],
+              ["셀라스", "빛이 마지막으로 닿는 곳 6", 39],
+              ["문브릿지", "사상의 경계 6", 39],
+              ["고통의 미궁", "고통의 미궁 중심부 6", 37],
+              ["리멘", "세계가 끝나는 곳 1-9 (고스펙)", 35]
+            ]
+          }
+        ]
+      },
+      {
+        "label": "딜량·난이도",
+        "title": "체감 난이도와 리마스터 전후 딜량",
+        "clips": [["난이도", 1501], ["딜량 비교", 1594]],
+        "cards": [
+          {
+            "title": "이지 카링 이상 솔플 · 체인품의 체감 난이도",
+            "wide": true,
+            "ranking": ["섀도어", "제논", "메카닉", "엔버 = 소마", "캡틴 = 렌"],
+            "note": "매시브 파이어 평타가 뻑뻑하고 마미컨과 디스토션 필드를 연속으로 쓰면 선후딜이 느껴집니다. 메탈아머의 외형은 커도 피격 판정은 일반 캐릭터와 같습니다."
+          },
+          {
+            "title": "전체 5분 35초 · 총량 유사",
+            "values": [8141335, 8181051]
+          },
+          {
+            "title": "20초 극딜 · 짧은 시간에 딜 집중",
+            "values": [1381763, 1569304]
+          }
+        ]
+      }
+    ]
   },
   "weeks": [
     {

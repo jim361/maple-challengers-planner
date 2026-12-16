@@ -2,6 +2,7 @@ import { seasonClock, stats, crystalsFor, CRYSTAL_LIMIT } from './calculations.j
 import { createIcon } from './icons.js';
 import { initialize, load, save, KEY } from './storage.js';
 import { setupRecords } from './records.js';
+import { renderMechanic } from './mechanic.js';
 
 const $ = selector => document.querySelector(selector);
 const fmt = n => n.toLocaleString('ko-KR');
@@ -44,7 +45,7 @@ async function loadSchedule() {
     throw error;
   }
 }
-const { meta, weeks, iconMap, iconVariants, iconFrames } = await loadSchedule();
+const { meta, weeks, iconMap, iconVariants, iconFrames, mechanic } = await loadSchedule();
 function icon(key, variant, phase) {
   return createIcon(key, iconMap, '', phase, { iconVariants, iconFrames, variant });
 }
@@ -338,7 +339,25 @@ function filters(open) {
   $('#filter').setAttribute('aria-expanded', String(open));
 }
 
-document.title = meta.title;
+const mechanicLink = $('#views a[href="#mechanic"]');
+mechanicLink.prepend(icon('메카닉'));
+function showView() {
+  const active = location.hash === '#mechanic';
+  if (active && !$('#mech-sections').childElementCount) {
+    renderMechanic(mechanic, icon);
+  }
+  $('#mechanic-view').hidden = !active;
+  $('#week-view').hidden = active;
+  for (const link of document.querySelectorAll('#views a')) {
+    if (active === (link === mechanicLink)) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  document.title = active ? mechanic.title + ' · ' + meta.title : meta.title;
+}
+window.addEventListener('hashchange', () => {
+  showView();
+  window.scrollTo(0, 0);
+});
 const records = setupRecords(weeks, state);
 $('#brand').textContent = meta.title;
 $('#season').textContent = meta.season;
@@ -356,8 +375,8 @@ document.addEventListener('visibilitychange', tick);
 $('#guide').onclick = () => $('#guide-dialog').showModal();
 let shareTimeout;
 $('#share').onclick = async () => {
-  // Never include search parameters, fragments or a local server in the shared link.
-  const url = $('link[rel="canonical"]').href;
+  // Share only the public page and the known guide fragment.
+  const url = $('link[rel="canonical"]').href + (location.hash === '#mechanic' ? '#mechanic' : '');
   try {
     await navigator.clipboard.writeText(url);
     clearTimeout(shareTimeout);
@@ -421,5 +440,6 @@ window.addEventListener('storage', event => {
   theme();
   update();
 });
+showView();
 $('#start').hidden = true;
 $('#app').hidden = false;
