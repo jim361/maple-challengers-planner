@@ -81,6 +81,7 @@ a:hover, .plain:hover { color: var(--accent); }
 .row, .brand, .plain, .square, .hero-meta, .reset, .label, .metric h2, .reading, .switch, .filter, .target, .warning, .hunt, .supply, .hunt strong, .task-head, #tier, #weeks { display: flex; align-items: center; }
 .row { gap: 16px; }
 #start { padding: 15vh 0; line-height: 2; }
+#retry { margin-top: 14px; padding: 6px 16px; border-radius: 8px; background: var(--aqua); color: #0e302d; font-weight: 700; }
 #start strong, .brand, h1, .list-title h2, .day-head h3, #weeks button, #tier, dialog h2 { font-family: var(--display); font-weight: 700; }
 .masthead { background: var(--nav); border-bottom: 1px solid var(--line); }
 .masthead .wrap { height: 64px; gap: 22px; }

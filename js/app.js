@@ -32,9 +32,19 @@ function pair(list, name, value) {
   list.append(row);
 }
 
-const response = await fetch('./data/weeks.json', { cache: 'no-cache' });
-if (!response.ok) throw new Error('일정 파일 오류 ' + response.status);
-const { meta, weeks, iconMap, iconVariants, iconFrames } = await response.json();
+async function loadSchedule() {
+  try {
+    const revision = new URL(import.meta.url).search;
+    const response = await fetch('./data/weeks.json' + revision, { cache: 'no-cache' });
+    if (!response.ok) throw new Error('일정 파일 오류 ' + response.status);
+    return await response.json();
+  } catch (cause) {
+    const error = new Error('일정 데이터 로딩 실패', { cause });
+    error.name = 'ScheduleError';
+    throw error;
+  }
+}
+const { meta, weeks, iconMap, iconVariants, iconFrames } = await loadSchedule();
 function icon(key, variant, phase) {
   return createIcon(key, iconMap, '', phase, { iconVariants, iconFrames, variant });
 }
